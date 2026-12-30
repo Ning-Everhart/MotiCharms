@@ -1,0 +1,810 @@
+{
+  "version": "1.0",
+  "total": 100,
+  "groups": {
+    "mochi": 30,
+    "mechanism": 70
+  },
+  "items": [
+    {
+      "id": "mochi-wink-cat-live",
+      "category": "pets",
+      "num": "#01",
+      "name": "眨眼大福小奶猫",
+      "desc": "一笔画扁圆大福猫团，软软轻呼吸 + 自然单眼 Wink > ●；戳一下 Q 弹变 > < 冒小爱心。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-flop-bunny-live",
+      "category": "pets",
+      "num": "#02",
+      "name": "晃耳大福小兔团",
+      "desc": "大福扁圆留白脸 + 修长圆润双兔耳轻柔错拍摇晃；戳一下双耳欢快弹摇 + 切 > <。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-fox-tail-live",
+      "category": "pets",
+      "num": "#03",
+      "name": "摇尾麻薯小狐团",
+      "desc": "一笔画小狐团 + 完整闭合毛茸茸白尖大尾巴开心轻摇；戳一下飞快摇尾 + > <。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-bear-live",
+      "category": "pets",
+      "num": "#04",
+      "name": "呼噜大福小熊团",
+      "desc": "一笔画圆耳奶咖小熊大福，偶尔软软歪头呼吸；戳一下 Q 弹变 > < 并冒出一颗暖金小星星。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-bird-live",
+      "category": "pets",
+      "num": "#05",
+      "name": "扑翅大福小圆鸟",
+      "desc": "圆滚滚雪白团雀 + 两侧小翅膀时不时扑棱轻拍；戳一下开心小蹦切 > < 并冒出音符 ♪。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-whale-live",
+      "category": "pets",
+      "num": "#06",
+      "name": "喷水大福小蓝鲸",
+      "desc": "扁圆软萌小鲸鱼团子，头顶小水花周期性轻轻冒起；戳一下喷出两颗高高水珠 + 开心 > <。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-boba-live",
+      "category": "sweets",
+      "num": "#07",
+      "name": "冒热气大福小奶茶",
+      "desc": "圆扁麻薯奶盖杯 + 两缕轻淡热气缓缓上浮；戳一下 Q 弹切 > <、珍珠跟着小蹦。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-cake-live",
+      "category": "sweets",
+      "num": "#08",
+      "name": "晃草莓麻薯小蛋糕",
+      "desc": "软乎乎奶油蛋糕大福 + 顶上一颗小草莓随呼吸微微点头轻晃；戳一下草莓蹦起 + > <。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-pudding-live",
+      "category": "sweets",
+      "num": "#09",
+      "name": "软弹焦糖小布丁",
+      "desc": "大福梯形小布丁 + clipPath 焦糖淋面，每隔几秒软软原地 Q 弹；戳一下连弹三下 + > <！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-toast-live",
+      "category": "sweets",
+      "num": "#10",
+      "name": "暖呼呼烤吐司团",
+      "desc": "圆角小吐司大福 + 顶上一块融化黄油微微轻晃与小热气；戳一下软软弹跳 + > <。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-moon-charm-live",
+      "category": "sky",
+      "num": "#11",
+      "name": "单摆软糯星月挂坠",
+      "desc": "同款温柔细线 + 胖胖奶黄弯月 + 垂吊小星二次滞后摆动；戳一下叮当多荡两下。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-sleepy-ghost-live",
+      "category": "sky",
+      "num": "#12",
+      "name": "飘飘打盹小幽灵团",
+      "desc": "一笔画扁圆软绵小幽灵，平时轻盈浮沉冒小 z；戳一下害羞睁大豆豆眼轻轻一抖。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-cloud-live",
+      "category": "sky",
+      "num": "#13",
+      "name": "摇曳软云朵团",
+      "desc": "蓬蓬一笔画软云大福，下方垂着两颗小水滴轻轻摇晃；戳一下云朵 Q 弹 + 水滴轻落 + > <。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-flower-live",
+      "category": "sky",
+      "num": "#14",
+      "name": "微摇小太阳花团",
+      "desc": "圆润麻薯小雏菊，花瓣轻轻慢悠悠微摇，花心是豆豆眼大腮红；戳一下开心地转个小圈！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-note-live",
+      "category": "daily",
+      "num": "#15",
+      "name": "跳动麻薯小音符",
+      "desc": "圆润双八分小音符，随柔和节拍轻轻律动；戳一下欢快跳拍并冒出迷你小音符 ♪。",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-windchime-live",
+      "category": "daily",
+      "num": "#16",
+      "name": "微风樱花小风铃",
+      "desc": "圆润玻璃小风铃 + 下方纸签随微风二次滞后摇曳；戳一下风铃叮当摇晃、纸签飘扬！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-letter-live",
+      "category": "daily",
+      "num": "#17",
+      "name": "胖翅膀飞翔小情书",
+      "desc": "圆角麻薯小信封配一对胖胖圆润小翅膀，平时轻轻扑扇着浮飞；戳一下翅膀欢快扑扇 + 冒小爱心！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-star-live",
+      "category": "daily",
+      "num": "#18",
+      "name": "奶黄圆嘟嘟胖星星",
+      "desc": "更浅柔的奶油鹅黄 + 超圆嘟嘟饱满星角大福，低位豆豆眼与大腮红；戳一下闪亮 Q 弹变 > <！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-balloon-live",
+      "category": "park",
+      "num": "#19",
+      "name": "飘飘蝴蝶结气球团",
+      "desc": "圆滚滚粉嫩大气球大福 + 下方波浪细绳轻飘；戳一下开心向上浮一截 + > <！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-lollipop-live",
+      "category": "park",
+      "num": "#20",
+      "name": "慢转彩虹棒棒糖团",
+      "desc": "圆嘟嘟糖果大福 + 双色旋涡糖面缓慢轻转；戳一下欢快多转一圈并切 > <！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-unicorn-live",
+      "category": "park",
+      "num": "#21",
+      "name": "闪角大福独角兽团",
+      "desc": "一笔画奶白小独角兽大福，头顶浅奶黄小独角配淡紫小鬃毛；戳一下独角闪星 + > <！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-crown-live",
+      "category": "park",
+      "num": "#22",
+      "name": "珍珠奶糕小皇冠",
+      "desc": "圆嘟嘟浅奶黄小皇冠，顶上三颗小珍珠轻闪；戳一下 Q 弹亮晶晶 + 冒小星点！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-mushroom-live",
+      "category": "forest",
+      "num": "#23",
+      "name": "波点软萌小蘑菇",
+      "desc": "圆嘟嘟浅粉波点伞盖 + 胖胖白蘑菇柄大福，微微摇摆呼吸；戳一下 Q 弹小蹦 + > <！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-peach-live",
+      "category": "forest",
+      "num": "#24",
+      "name": "摇叶粉嫩小蜜桃",
+      "desc": "圆润粉白渐变大福水蜜桃 + 头顶小绿叶轻轻晃动；戳一下叶子欢快一抖 + Q 弹 > <！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-strawberry-live",
+      "category": "forest",
+      "num": "#25",
+      "name": "眨眼圆润小草莓",
+      "desc": "胖嘟嘟小草莓大福 + 嫩绿小叶蒂，轻呼吸自然眨眼；戳一下 Q 弹变 > <！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-sprout-live",
+      "category": "forest",
+      "num": "#26",
+      "name": "摇芽小盆栽大福",
+      "desc": "迷你暖陶小花盆 + 两片圆润小嫩芽一左一右轻轻摇摆；戳一下嫩芽欢快抖动 + > <！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-wizard-hat-live",
+      "category": "magic",
+      "num": "#27",
+      "name": "摇星软软魔法帽",
+      "desc": "弯尖淡紫小巫师帽大福，帽尖垂着一颗浅奶黄小星轻晃；戳一下帽子一弹冒魔法星光！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-potion-live",
+      "category": "magic",
+      "num": "#28",
+      "name": "冒泡爱心药水瓶",
+      "desc": "圆肚肚粉彩小药水瓶，瓶内小气泡缓缓上浮；戳一下瓶身轻轻一晃、冒出一颗小爱心！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-gift-live",
+      "category": "magic",
+      "num": "#29",
+      "name": "蝴蝶结小礼物盒",
+      "desc": "圆角软萌小礼盒 + 顶上大蝴蝶结微微抖动；戳一下礼盒开心一蹦并冒出小星光！",
+      "group": "mochi"
+    },
+    {
+      "id": "mochi-snowman-live",
+      "category": "magic",
+      "num": "#30",
+      "name": "围巾晃晃小雪人团",
+      "desc": "两团叠加的圆润大福小雪人，暖粉围巾尾巴随微风轻摆；戳一下开心 Q 弹切 > <！",
+      "group": "mochi"
+    },
+    {
+      "id": "mech-ferris-wheel",
+      "category": "park",
+      "num": "#M01",
+      "name": "迷你小摩天轮",
+      "desc": "轮盘缓慢顺时针旋转，4 个马卡龙小轿厢反向同步保持重力垂直向下！戳一下温柔加速转一圈。",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-carousel",
+      "category": "park",
+      "num": "#M02",
+      "name": "微型旋转木马",
+      "desc": "条纹甜品伞棚下，两匹软萌小马沿着圆弧轨道左右交错巡游、一上一下波浪起伏！戳一下欢快提速。",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-pirate-ship",
+      "category": "park",
+      "num": "#M03",
+      "name": "摇摆小海盗船",
+      "desc": "在弧形底座支架上像真实海盗船一样自然摆荡；戳一下瞬间加速荡得更高再慢慢回稳！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-claw",
+      "category": "park",
+      "num": "#M04",
+      "name": "迷你抓娃娃机爪",
+      "desc": "小机械爪缓缓下降 → 轻轻合拢夹起一颗奶黄小团球 → 升回顶部循环；戳一下立刻开抓！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-pinwheel",
+      "category": "nature",
+      "num": "#M05",
+      "name": "阵风四叶纸风车",
+      "desc": "四片糖果色风车叶随微风自然变速转动（风起加速、风过慢停）；戳一下“呼”地吹起大风飞转！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-butterfly",
+      "category": "nature",
+      "num": "#M06",
+      "name": "翻翅轻飞小蝴蝶",
+      "desc": "两对柔彩翅膀真实 3D 翻折扇动 + 沿着轻盈小 ∞ 字轨道飞舞；戳一下振翅加速！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-saturn",
+      "category": "magic",
+      "num": "#M07",
+      "name": "前后绕轨小土星",
+      "desc": "迷你小卫星沿着倾斜星环真实公转——先从星球前面划过，再绕到星球背面被遮挡！戳一下轨道加速。",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-hourglass",
+      "category": "magic",
+      "num": "#M08",
+      "name": "180° 翻转小沙漏",
+      "desc": "上半球细沙水位慢慢下降、下半球渐渐堆起；戳一下整个沙漏优雅翻转 180° 重新计时！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-toaster",
+      "category": "daily",
+      "num": "#M09",
+      "name": "叮！弹跳烤面包机",
+      "desc": "复古圆润小烤面包机，每隔几秒“叮！”地把笑脸小吐司高高弹出来；戳一下立刻“叮！”弹一次！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-alarm-clock",
+      "category": "daily",
+      "num": "#M10",
+      "name": "叮铃复古小闹钟",
+      "desc": "圆润双铃小闹钟，时针分针滴答轻走；戳一下顶上两只小铃铛疯狂敲响 + 闹钟原地小抖！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-bloom-bud",
+      "category": "nature",
+      "num": "#M11",
+      "name": "慢绽放小花苞",
+      "desc": "粉嫩圆润花瓣从轻轻合拢 → 缓缓向外舒展盛开露出浅奶黄花心 → 再温柔微合呼吸；戳一下温柔盛开！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-dew-leaf",
+      "category": "nature",
+      "num": "#M12",
+      "name": "叶尖凝露小嫩叶",
+      "desc": "圆润嫩绿叶微微倾斜，叶尖凝聚出一颗透明小露珠慢慢变大 → 轻柔滴落循环；戳一下轻抖滴落！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-snowglobe",
+      "category": "magic",
+      "num": "#M13",
+      "name": "摇雪魔法水晶球",
+      "desc": "圆润透明感小水晶球，里面细碎小星雪悠闲慢落；戳一下像摇雪花球一样轻晃，漫天小雪浮起！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-spellbook",
+      "category": "magic",
+      "num": "#M14",
+      "name": "自动翻页小魔法书",
+      "desc": "摊开的软萌小手账魔法书，书页每隔几秒温柔地从右向左翻过一页、飘起小星点；戳一下翻一页！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-vinyl",
+      "category": "daily",
+      "num": "#M15",
+      "name": "慢转黑胶小唱片机",
+      "desc": "圆角复古小唱机，黑胶盘温柔匀速旋转、偶冒一颗小音符；戳一下唱针轻点、多飘一颗音符！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-cuckoo",
+      "category": "daily",
+      "num": "#M16",
+      "name": "探头咕咕小摆钟",
+      "desc": "迷你木屋小挂钟，金色小钟摆慢悠悠左右摆动；戳一下屋顶小窗“啾”地探出一只迷你小鸟！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-lighthouse",
+      "category": "ocean",
+      "num": "#M17",
+      "name": "扫光海边小灯塔",
+      "desc": "圆润条纹海边小灯塔，塔顶柔暖淡黄光束缓慢扫过夜空；戳一下灯塔亮起一圈温柔光晕！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-jellyfish",
+      "category": "ocean",
+      "num": "#M18",
+      "name": "收缩悠游小水母",
+      "desc": "马卡龙小水母伞盖缓慢收缩推进 → 舒展滑行，下方三条软触须滞后轻摆；戳一下优雅游高一点！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-lifebuoy",
+      "category": "ocean",
+      "num": "#M19",
+      "name": "随浪摇晃小救生圈",
+      "desc": "圆滚滚粉白条纹小救生圈浮在柔蓝波浪上轻轻晃动微转；戳一下顺浪轻快弹起一截！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-paper-boat",
+      "category": "ocean",
+      "num": "#M20",
+      "name": "随浪摇曳小纸船",
+      "desc": "软萌折纸小船浮在柔蓝波浪上，随舒缓海浪一上一下轻摇；戳一下顺着波浪轻快滑一截！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-shake-cup",
+      "category": "bakery",
+      "num": "#M21",
+      "name": "搅吸管草莓奶昔杯",
+      "desc": "透明感草莓奶昔杯，彩条小吸管慢悠悠左右轻搅、小泡泡轻浮；戳一下欢快多搅两圈！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-gacha",
+      "category": "bakery",
+      "num": "#M22",
+      "name": "旋转糖果扭蛋机",
+      "desc": "圆肚肚透明小扭蛋机，下方旋钮每隔几秒温柔转半圈、从出口滚出一颗小扭蛋；戳一下立刻扭一颗！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-icecream",
+      "category": "bakery",
+      "num": "#M23",
+      "name": "慢融双球小甜筒",
+      "desc": "两球圆滚滚马卡龙冰淇淋，边缘一滴奶油慢慢垂落又回润、顶上小樱桃轻晃；戳一下 Q 弹小摇！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-teapot",
+      "category": "bakery",
+      "num": "#M24",
+      "name": "倾倒暖茶小茶壶",
+      "desc": "圆滚滚小瓷茶壶每隔几秒轻轻前倾，壶嘴流出一道柔润暖茶弧线再慢慢回正；戳一下温柔倒杯茶！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-drift-bottle",
+      "category": "ocean",
+      "num": "#M25",
+      "name": "随浪摇曳漂流瓶",
+      "desc": "圆肚肚玻璃瓶里卷着系丝带的小纸条，斜斜浮在海浪上轻摇；戳一下漂流瓶浮起并冒小爱心！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-goldfish",
+      "category": "ocean",
+      "num": "#M26",
+      "name": "摆尾吐泡泡小金鱼",
+      "desc": "圆嘟嘟暖橘粉大福小金鱼，柔纱尾鳍慢悠悠轻摆，嘴边隔几秒慢慢吐出透明小泡泡上浮！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-hotair-balloon",
+      "category": "park",
+      "num": "#M27",
+      "name": "慢浮条纹热气球",
+      "desc": "圆滚滚马卡龙热气球随气流悠悠浮沉轻晃；戳一下暖黄小火苗轻亮、热气球缓缓升起一截！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-polaroid",
+      "category": "daily",
+      "num": "#M28",
+      "name": "咔嚓吐片拍立得",
+      "desc": "圆角马卡龙小拍立得，镜头柔和闪光后、顶部出片口缓缓向上吐出一张爱心小相纸；戳一下立刻拍一张！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-firefly-jar",
+      "category": "magic",
+      "num": "#M29",
+      "name": "萤火虫玻璃提灯",
+      "desc": "圆润玻璃小提灯轻轻单摆，罐子里 3 颗暖黄小萤火虫慢悠悠打转闪烁；戳一下萤火虫温柔亮起！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-musicbox",
+      "category": "magic",
+      "num": "#M30",
+      "name": "手摇星星音乐盒",
+      "desc": "迷你复古手摇音乐盒，右侧小金摇柄匀速慢转，盒顶浅黄小星星跟着旋转飘出温柔小音符 ♪！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-retro-tv",
+      "category": "daily",
+      "num": "#M31",
+      "name": "迷你复古小电视",
+      "desc": "圆润奶白小电视，顶上小天线轻轻一颤，屏幕里粉红小爱心温柔起伏；戳一下换台出现小星星！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-latte-art",
+      "category": "bakery",
+      "num": "#M32",
+      "name": "暖热拉花小咖啡",
+      "desc": "圆润俯视暖奶咖小杯，杯面奶白小爱心拉花极轻柔旋动、热气缓缓上升；戳一下荡出奶泡小波纹！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-quill-pen",
+      "category": "craft",
+      "num": "#M33",
+      "name": "自动写字小羽毛笔",
+      "desc": "淡彩小羽毛笔轻轻靠在迷你信笺上，笔尖慢悠悠左右书写、纸面缓缓浮现淡彩手写小波浪线！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-compass",
+      "category": "craft",
+      "num": "#M34",
+      "name": "寻北复古小指南针",
+      "desc": "圆润浅金复古小指南针，双色指针慢悠悠晃动寻北；戳一下优雅旋转一整圈再轻轻定格！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-watering-can",
+      "category": "daily",
+      "num": "#M35",
+      "name": "倾倒小浇水壶",
+      "desc": "圆润淡蓝小浇水壶轻轻前倾，壶嘴严丝合缝洒出 3 颗柔蓝小水珠淋下再温柔回正；戳一下浇次水！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-mini-fan",
+      "category": "daily",
+      "num": "#M36",
+      "name": "微风桌面小风扇",
+      "desc": "马卡龙复古小风扇，三片柔彩扇叶舒缓匀速旋转，旁边飘过两缕极轻小微风；戳一下柔和提速！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-candle",
+      "category": "craft",
+      "num": "#M37",
+      "name": "摇曳暖光小蜡烛",
+      "desc": "奶油小蜡烛顶着泪滴形暖黄小火苗，随微风轻柔摇曳呼吸；戳一下火苗温柔亮起冒小星光！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-jingle-bells",
+      "category": "craft",
+      "num": "#M38",
+      "name": "轻碰双铃蝴蝶结",
+      "desc": "两只浅金小铃铛系在淡粉蝴蝶结下，像门铃一样一左一右温柔轻碰摇摆；戳一下欢快多摇两下！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-donut-spin",
+      "category": "bakery",
+      "num": "#M39",
+      "name": "慢转糖针甜甜圈",
+      "desc": "草莓淋面小甜甜圈撒着彩色小糖针，慢悠悠匀速自转；戳一下 Q 弹轻跳并温柔多转半圈！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-day-night-dial",
+      "category": "magic",
+      "num": "#M40",
+      "name": "昼夜日月小转盘",
+      "desc": "复古星夜圆窗下方衬着软萌小云朵，转盘慢悠悠转出暖黄小太阳与星夜小弯月；戳一下温柔切换昼夜！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-dandelion",
+      "category": "nature",
+      "num": "#M41",
+      "name": "轻吹散蒲公英",
+      "desc": "圆润白绒球蒲公英轻轻摇曳，顶上慢悠悠飘出带小伞的小绒毛种子随风飞远；戳一下轻轻吹散！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-snail",
+      "category": "nature",
+      "num": "#M42",
+      "name": "探角小蜗牛团",
+      "desc": "背着螺旋粉彩小壳的圆润小蜗牛，两只可爱小触角慢悠悠轻摆；戳一下害羞微缩再探头！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-teacup-ride",
+      "category": "park",
+      "num": "#M43",
+      "name": "旋转咖啡杯游乐",
+      "desc": "游乐园马卡龙大茶杯里坐着一颗迷你小团子，茶杯在圆盘上慢悠悠左右公转并微倾；戳一下欢快多转一圈！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-popcorn",
+      "category": "park",
+      "num": "#M44",
+      "name": "轻蹦小爆米花筒",
+      "desc": "粉白条纹小爆米花筒，顶上两颗圆滚滚奶白小爆米花每隔几秒“啵”地轻轻向上一跳！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-desk-lamp",
+      "category": "daily",
+      "num": "#M45",
+      "name": "柔光复古小台灯",
+      "desc": "圆润马卡龙小台灯洒下一束柔暖光锥轻轻明暗呼吸；戳一下切换暖黄 / 梦幻淡紫柔光！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-calendar",
+      "category": "daily",
+      "num": "#M46",
+      "name": "翻页桌面小台历",
+      "desc": "圆角迷你桌面小台历每隔几秒柔和向上翻过一页，在 ♥ 与 ✦ 之间切换新的一天；戳一下翻页！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-honey-jar",
+      "category": "bakery",
+      "num": "#M47",
+      "name": "蘸蜜小蜂蜜罐",
+      "desc": "圆肚肚暖金小蜂蜜罐，木头蜂蜜棒在罐口慢悠悠轻提、垂下一滴晶莹蜂蜜；戳一下温柔蘸一次！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-onigiri",
+      "category": "bakery",
+      "num": "#M48",
+      "name": "不倒翁海苔小饭团",
+      "desc": "圆润三角小饭团坐在粉彩小碟上，像不倒翁一样温柔左右摇摆；戳一下开心多晃两下！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-sakura-branch",
+      "category": "craft",
+      "num": "#M49",
+      "name": "飘落樱花小花枝",
+      "desc": "斜斜一枝粉嫩樱花轻轻微晃，两片小花瓣悠悠打转飘落；戳一下花枝轻摇飘起小樱花雨！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-sky-lantern",
+      "category": "craft",
+      "num": "#M50",
+      "name": "升空许愿孔明灯",
+      "desc": "暖黄圆拱小孔明灯底灯轻柔呼吸，随夜风悠悠上下浮沉微晃；戳一下暖光变亮缓缓升起一截！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-mini-train",
+      "category": "park",
+      "num": "#M51",
+      "name": "呜呜冒烟小火车",
+      "desc": "圆润马卡龙蒸汽小火车头，车轮慢悠悠滚动、烟囱口缓缓吐出圆圆小白烟圈；戳一下连冒两朵小烟！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-rocket",
+      "category": "park",
+      "num": "#M52",
+      "name": "浮飞复古小火箭",
+      "desc": "圆润马卡龙复古小火箭斜斜轻盈浮飞，尾端一簇暖黄小尾焰轻闪；戳一下尾焰亮起向前轻冲一截！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-palm-island",
+      "category": "ocean",
+      "num": "#M53",
+      "name": "掉椰子小海岛",
+      "desc": "迷你金黄小沙滩岛上弯弯椰子树随海风摇曳；戳一下树上掉下一颗圆滚滚小椰子轻轻弹一下！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-beach-umbrella",
+      "category": "ocean",
+      "num": "#M54",
+      "name": "海风条纹遮阳伞",
+      "desc": "粉白条纹海边小遮阳伞随海风轻轻摇晃，伞下小沙滩球慢悠悠滚一下；戳一下沙滩球轻蹦！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-swing",
+      "category": "nature",
+      "num": "#M55",
+      "name": "小团荡秋千",
+      "desc": "两根细绳顶部牢牢挂在横杆小环上，木板和软萌小团子做真实平行摆动荡秋千；戳一下温柔荡高！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-magic-broom",
+      "category": "magic",
+      "num": "#M56",
+      "name": "悬浮魔法小扫把",
+      "desc": "暖木小魔法扫把系着淡粉蝴蝶结，轻盈上下悬停微晃、尾端飘出两颗小星点；戳一下轻飞一截！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-bath-duck",
+      "category": "daily",
+      "num": "#M57",
+      "name": "泡泡浴缸小鸭鸭",
+      "desc": "奶白小浴缸里漂着浅黄小鸭鸭，水面慢慢冒出两颗透明小肥皂泡上浮；戳一下小鸭开心点头！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-yarn-ball",
+      "category": "daily",
+      "num": "#M58",
+      "name": "慢滚粉彩毛线球",
+      "desc": "圆滚滚淡粉小毛线球拖着软软毛线尾巴，像被小猫轻拨了一样温柔左右慢滚；戳一下多滚半圈！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-marshmallow",
+      "category": "bakery",
+      "num": "#M59",
+      "name": "慢烤小棉花糖串",
+      "desc": "小木签串着两颗胖乎乎白棉花糖，在暖光上方慢悠悠自转烘烤、泛出浅暖焦糖光泽；戳一下轻摇！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-wax-seal",
+      "category": "craft",
+      "num": "#M60",
+      "name": "盖爱心火漆小印章",
+      "desc": "复古小火漆印章轻轻向下压一下 → 抬起后留下一枚粉粉爱心火漆印！戳一下立刻温柔盖一枚！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-circus-tent",
+      "category": "park",
+      "num": "#M61",
+      "name": "飘旗游乐园小帐篷",
+      "desc": "粉白条纹圆顶游乐园小帐篷，顶上小彩旗随微风飘扬；戳一下帐篷 Q 弹轻跳冒小星光！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-acorn",
+      "category": "nature",
+      "num": "#M62",
+      "name": "单摆森系小橡果",
+      "desc": "圆滚滚暖棕小橡果戴着格子小帽子，挂在细枝上温柔单摆轻晃；戳一下开心多晃两下！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-clover",
+      "category": "nature",
+      "num": "#M63",
+      "name": "幸运摇曳四叶草",
+      "desc": "四片圆润心形嫩绿小叶随微风左右轻摇、叶尖泛出小露珠微光；戳一下开心地轻转半圈！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-crystal",
+      "category": "magic",
+      "num": "#M64",
+      "name": "悬浮魔法小水晶",
+      "desc": "淡紫菱形魔法水晶轻盈上下悬浮，两颗细小星芒交替闪烁；戳一下水晶温柔发光上升一截！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-pocket-watch",
+      "category": "magic",
+      "num": "#M65",
+      "name": "星盘复古小怀表",
+      "desc": "浅金圆润小怀表轻轻单摆摇曳，表盘指针慢悠悠走动；戳一下怀表温柔轻摆两下！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-washer",
+      "category": "daily",
+      "num": "#M66",
+      "name": "冒泡滚筒小洗衣机",
+      "desc": "马卡龙迷你小洗衣机，圆窗里泡泡水与小粉衣慢悠悠翻滚旋转；戳一下温柔提速转一圈！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-teru-doll",
+      "category": "daily",
+      "num": "#M67",
+      "name": "摇摆晴天小娃娃",
+      "desc": "圆头软萌晴天娃娃挂在细绳下随微风温柔单摆；戳一下开心摇两下带来好天气！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-piping-bag",
+      "category": "bakery",
+      "num": "#M68",
+      "name": "挤奶油小裱花袋",
+      "desc": "粉彩小裱花袋在小蛋糕上方慢悠悠左右画圈挤出一层软绵绵白奶油；戳一下顶上落下一颗小樱桃！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-single-bell",
+      "category": "craft",
+      "num": "#M69",
+      "name": "叮铃圆润小铃铛",
+      "desc": "单独一颗圆滚滚浅奶黄小圆铃铛，顶部小挂环随微风温柔单摆；戳一下清脆轻摇两下并亮出小声波！",
+      "group": "mechanism"
+    },
+    {
+      "id": "mech-paper-plane",
+      "category": "craft",
+      "num": "#M70",
+      "name": "航迹轻飞小纸飞机",
+      "desc": "奶白小纸飞机拖着一条淡彩虚线航迹，顺着柔和弧线轻盈浮飞；戳一下优雅向前滑翔一截！",
+      "group": "mechanism"
+    }
+  ]
+}

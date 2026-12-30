@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotiCharms · 100 款灵动挂件与聊天气泡工坊</title>
+  <link rel="stylesheet" href="./moti-bubbles.css" />
+  <style>
+    :root {
+      --bg: #f8f5fa;
+      --panel: #ffffff;
+      --line: #ece5f0;
+      --text: #463a44;
+      --muted: #8c7d88;
+      --accent: #e593ae;
+      --accent-soft: #fdf1f5;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 22px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand h1 { font-size: 17px; margin: 0; letter-spacing: -0.2px; }
+    .badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #b55a79;
+      font-weight: 600;
+    }
+    .nav-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .nav-links a:hover { border-color: var(--accent); color: #b55a79; }
+    .stat-pill {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: #f4eff7;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    main {
+      max-width: 1300px;
+      margin: 18px auto 44px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 6px 24px rgba(70, 50, 75, 0.04);
+    }
+    .phone-stage {
+      background: linear-gradient(180deg, #fcf9fd 0%, #f4eff7 100%);
+      border-radius: 22px;
+      border: 1px solid #ebe2ef;
+      padding: 16px;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.25s ease;
+    }
+    .phone-stage.dark {
+      background: linear-gradient(180deg, #1f1b28 0%, #17141f 100%);
+      border-color: #322c40;
+    }
+    .stage-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      padding: 20px 14px;
+      flex: 1;
+      overflow-y: auto;
+      max-height: 470px;
+    }
+    .msg-row { display: flex; align-items: flex-end; gap: 10px; }
+    .msg-row.outgoing { flex-direction: row-reverse; }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f9d8e4, #e1d5f8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #614b5c;
+      flex-shrink: 0;
+    }
+    .msg-row.outgoing .avatar { background: linear-gradient(135deg, #d1e9fc, #e7d9fb); }
+    .hint { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+    .phone-stage.dark .hint { color: #a79cb5; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .btn:hover { border-color: var(--accent); color: #b55a79; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { filter: brightness(0.96); color: #fff; }
+    .preset-strip { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .preset-chip {
+      border: 1px solid var(--line);
+      background: #fbf8fc;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .preset-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #a94c6d;
+      font-weight: 600;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 15px 0 9px;
+      color: #5a4857;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--muted); }
+    select, input[type="text"], input[type="color"], input[type="range"] { width: 100%; font-size: 12px; }
+    select, input[type="text"] {
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="color"] {
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px;
+      background: #fff;
+      cursor: pointer;
+    }
+    /* 100-charm corner picker */
+    .corner-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .corner-btn {
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fbf8fc;
+      font-size: 11.5px;
+      cursor: pointer;
+      text-align: center;
+      color: var(--text);
+    }
+    .corner-btn.active { background: var(--accent-soft); border-color: var(--accent); color: #a94c6d; font-weight: 700; }
+    .corner-sub { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .picker-tools { display: flex; gap: 6px; margin-bottom: 8px; }
+    .charm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fcfafd;
+    }
+    .charm-item {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 6px 5px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 11px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .charm-item:hover { border-color: var(--accent); }
+    .charm-item.selected { background: var(--accent-soft); border-color: var(--accent); color: #a94c6d; font-weight: 600; }
+    .charm-num { font-size: 9.5px; color: var(--muted); }
+    .tabs { display: flex; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #faf8fc;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #463a44; color: #fff; border-color: #463a44; }
+    pre.code-box {
+      background: #201c28;
+      color: #f0eaf7;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 210px;
+      margin: 0;
+    }
+    .composer { display: flex; gap: 8px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>MotiCharms · 灵动挂件工坊</h1>
+      <span class="badge">100 款手绘风可动挂件 · 气泡 & 独立贴纸</span>
+    </div>
+    <div class="nav-links">
+      <a href="./charms-lab.html" target="_blank">30 款麻薯大福展台 ↗</a>
+      <a href="./mechanisms-lab.html" target="_blank">70 款特色机关展台 ↗</a>
+      <span class="stat-pill" id="stat-bubbles">气泡: 0</span>
+      <span class="stat-pill" id="stat-fps">帧率: -- fps</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left: Live Chat Preview & Export -->
+    <section class="card">
+      <div class="stage-toolbar">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="btn primary" id="btn-send-demo">发一条看入场</button>
+          <button class="btn" id="btn-replay">重播入场</button>
+          <button class="btn" id="btn-showcase">随机展示 6 套预设</button>
+        </div>
+        <button class="btn" id="btn-theme">夜色背景</button>
+      </div>
+
+      <div class="phone-stage" id="phone-stage">
+        <div class="chat-list" id="chat-list"></div>
+        <div>
+          <div class="composer">
+            <input type="text" id="custom-msg" placeholder="输入一句话发送，轻点任意气泡触发挂件专属机关..." value="轻点任意气泡，上面的小挂件会触发专属动态哦 ✦" />
+            <button class="btn primary" id="btn-send-custom">发送</button>
+          </div>
+          <div class="hint">点击任意气泡即可触发四角挂件的专属互动 · 滑出聊天视口自动休眠零耗电</div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:16px;">
+        <span>跨端代码导出（iOS / Android / Web 同源配方）</span>
+        <button class="btn" id="btn-copy">复制代码</button>
+      </div>
+      <div class="tabs" id="export-tabs">
+        <button class="tab-btn active" data-tab="json">通用 JSON 配方</button>
+        <button class="tab-btn" data-tab="sticker">独立贴纸装饰</button>
+        <button class="tab-btn" data-tab="ios">iOS SwiftUI</button>
+        <button class="tab-btn" data-tab="android">Android Compose</button>
+        <button class="tab-btn" data-tab="web">Web 气泡接入</button>
+      </div>
+      <pre class="code-box" id="code-output"></pre>
+    </section>
+
+    <!-- Right: 100-Charm Picker & Controls -->
+    <section class="card">
+      <div class="section-title">12 套精选动态预设</div>
+      <div class="preset-strip" id="preset-strip"></div>
+
+      <div class="section-title">
+        <span>四角可动挂件搭配（共 100 款）</span>
+        <button class="btn" id="btn-clear-corner">清空当前角</button>
+      </div>
+      <div class="corner-tabs" id="corner-tabs">
+        <button class="corner-btn active" data-corner="topLeft">左上角<span class="corner-sub" id="lbl-topLeft">无</span></button>
+        <button class="corner-btn" data-corner="topRight">右上角<span class="corner-sub" id="lbl-topRight">无</span></button>
+        <button class="corner-btn" data-corner="bottomLeft">左下角<span class="corner-sub" id="lbl-bottomLeft">无</span></button>
+        <button class="corner-btn" data-corner="bottomRight">右下角<span class="corner-sub" id="lbl-bottomRight">无</span></button>
+      </div>
+      <div class="picker-tools">
+        <select id="picker-group" style="max-width:145px;">
+          <option value="all">全部 100 款</option>
+          <option value="mochi">麻薯大福 (30)</option>
+          <option value="mechanism">特色机关 (70)</option>
+        </select>
+        <input type="text" id="picker-search" placeholder="搜索挂件名，如 摩天轮 / 猫 / 拍立得..." />
+      </div>
+      <div class="charm-grid" id="charm-grid"></div>
+      <div class="grid-2" style="margin-top:8px;">
+        <label class="field">当前角缩放 (<span id="val-cscale">1.05</span>x)
+          <input type="range" id="ctrl-cscale" min="0.7" max="1.45" step="0.05" value="1.05" />
+        </label>
+        <label class="field">倾斜角度 (<span id="val-crot">0</span>°)
+          <input type="range" id="ctrl-crot" min="-45" max="45" step="1" value="0" />
+        </label>
+        <label class="field">水平微调 (<span id="val-cox">0</span>px)
+          <input type="range" id="ctrl-cox" min="-24" max="24" step="1" value="0" />
+        </label>
+        <label class="field">垂直微调 (<span id="val-coy">0</span>px)
+          <input type="range" id="ctrl-coy" min="-24" max="24" step="1" value="0" />
+        </label>
+      </div>
+
+      <div class="section-title">气泡外观与挂件色盘</div>
+      <div class="grid-3">
+        <label class="field">挂件配色主题
+          <select id="ctrl-palette">
+            <option value="sakura">柔粉樱花</option>
+            <option value="oat">燕麦奶咖</option>
+            <option value="sky">晴空浅蓝</option>
+            <option value="silver">月光冷银</option>
+          </select>
+        </label>
+        <label class="field">气泡框型
+          <select id="ctrl-shape">
+            <option value="rounded">圆润基础</option>
+            <option value="cat">小猫耳</option>
+            <option value="cloud">软软云朵</option>
+            <option value="ticket">手账票根</option>
+            <option value="pixel">像素糖块</option>
+          </select>
+        </label>
+        <label class="field">边框样式
+          <select id="ctrl-border-style">
+            <option value="solid">柔和实线</option>
+            <option value="dashed">手账虚线</option>
+            <option value="dotted">珍珠圆点</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid-3" style="margin-top:8px;">
+        <label class="field">底色<input type="color" id="ctrl-fill" value="#FFF9FB" /></label>
+        <label class="field">边框色<input type="color" id="ctrl-border" value="#F2D5DF" /></label>
+        <label class="field">文字色<input type="color" id="ctrl-text" value="#6E5A63" /></label>
+      </div>
+
+      <div class="section-title">动效节奏与省电保护</div>
+      <div class="grid-3">
+        <label class="field">入场动效
+          <select id="ctrl-entrance">
+            <option value="jelly-pop">果冻软弹</option>
+            <option value="float-in">轻盈浮入</option>
+            <option value="breeze-in">微风滑入</option>
+            <option value="glow-fade">星光淡现</option>
+            <option value="none">无入场</option>
+          </select>
+        </label>
+        <label class="field">气泡本体待机
+          <select id="ctrl-bubble-idle">
+            <option value="none">稳静不晃字（推荐）</option>
+            <option value="dash-march">虚线手账游走</option>
+            <option value="breathe">极轻呼吸微漾</option>
+            <option value="ear-twitch">猫耳俏皮抖动</option>
+          </select>
+        </label>
+        <label class="field">省电渲染档位
+          <select id="ctrl-perf">
+            <option value="balanced">Balanced · 30fps 推荐</option>
+            <option value="vivid">Vivid · 60fps 丝滑</option>
+            <option value="eco">Eco · 仅入场与点击</option>
+          </select>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <script src="./moti-data.js"></script>
+  <script src="./moti-charms-100.js"></script>
+  <script src="./moti-bubbles.js"></script>
+  <script>
+    const charmsLib = window.MotiCharms100;
+    const presets = window.MOTI_PRESETS;
+    let currentRecipe = JSON.parse(JSON.stringify(presets[0]));
+    let activeCorner = "topLeft";
+    let activeTab = "json";
+    let mountedBubbles = [];
+    let demoToggle = false;
+
+    const chatList = document.getElementById("chat-list");
+    const presetStrip = document.getElementById("preset-strip");
+    const charmGrid = document.getElementById("charm-grid");
+    const codeOutput = document.getElementById("code-output");
+
+    function updateCornerLabels() {
+      for (const key of ["topLeft", "topRight", "bottomLeft", "bottomRight"]) {
+        const slot = currentRecipe.charms?.[key];
+        const info = slot ? charmsLib.BY_ID[slot.id] : null;
+        document.getElementById(`lbl-${key}`).textContent = info ? info.name : "无";
+      }
+      const cur = currentRecipe.charms?.[activeCorner];
+      const sc = cur?.scale ?? 1.05;
+      const rot = cur?.rotationDeg ?? 0;
+      const ox = cur?.offsetX ?? 0;
+      const oy = cur?.offsetY ?? 0;
+      document.getElementById("ctrl-cscale").value = sc;
+      document.getElementById("val-cscale").textContent = sc.toFixed(2);
+      document.getElementById("ctrl-crot").value = rot;
+      document.getElementById("val-crot").textContent = rot;
+      document.getElementById("ctrl-cox").value = ox;
+      document.getElementById("val-cox").textContent = ox;
+      document.getElementById("ctrl-coy").value = oy;
+      document.getElementById("val-coy").textContent = oy;
+    }
+
+    function renderCharmPicker() {
+      const grp = document.getElementById("picker-group").value;
+      const q = document.getElementById("picker-search").value.trim().toLowerCase();
+      const selectedId = currentRecipe.charms?.[activeCorner]?.id || "";
+      const list = charmsLib.CATALOG.filter((item) => {
+        if (grp !== "all" && item.group !== grp) return false;
+        if (q && !item.name.toLowerCase().includes(q) && !item.num.toLowerCase().includes(q) && !item.id.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      charmGrid.innerHTML = "";
+      for (const item of list) {
+        const btn = document.createElement("button");
+        btn.className = "charm-item" + (item.id === selectedId ? " selected" : "");
+        btn.innerHTML = `<span class="charm-num">${item.num}</span><span>${item.name}</span>`;
+        btn.onclick = () => {
+          currentRecipe.charms = currentRecipe.charms || {};
+          const prev = currentRecipe.charms[activeCorner] || { scale: 1.05, offsetX: 0, offsetY: 0, rotationDeg: 0 };
+          currentRecipe.charms[activeCorner] = { id: item.id, scale: prev.scale ?? 1.05, offsetX: prev.offsetX ?? 0, offsetY: prev.offsetY ?? 0, rotationDeg: prev.rotationDeg ?? 0 };
+          updateCornerLabels();
+          renderCharmPicker();
+          renderDefaultChat();
+        };
+        charmGrid.appendChild(btn);
+      }
+    }
+
+    function syncControlsFromRecipe() {
+      document.getElementById("ctrl-palette").value = currentRecipe.palette || "sakura";
+      document.getElementById("ctrl-shape").value = currentRecipe.shape || "rounded";
+      document.getElementById("ctrl-border-style").value = currentRecipe.border?.style || "solid";
+      document.getElementById("ctrl-fill").value = currentRecipe.fill?.color || "#FFF9FB";
+      document.getElementById("ctrl-border").value = currentRecipe.border?.color || "#F2D5DF";
+      document.getElementById("ctrl-text").value = currentRecipe.textColor || "#6E5A63";
+      document.getElementById("ctrl-entrance").value = currentRecipe.motion?.entrance || "jelly-pop";
+      document.getElementById("ctrl-bubble-idle").value = currentRecipe.motion?.bubbleIdle || "none";
+      document.getElementById("ctrl-perf").value = currentRecipe.performance?.mode || "balanced";
+      updateCornerLabels();
+      renderCharmPicker();
+    }
+
+    function clearChat() {
+      mountedBubbles.forEach((b) => b.destroy());
+      mountedBubbles = [];
+      chatList.innerHTML = "";
+    }
+
+    function appendMessage(text, isOutgoing, recipeOverride = null) {
+      const row = document.createElement("div");
+      row.className = "msg-row" + (isOutgoing ? " outgoing" : "");
+      const av = document.createElement("div");
+      av.className = "avatar";
+      av.textContent = isOutgoing ? "我" : "友";
+      const slot = document.createElement("div");
+      slot.style.maxWidth = "78%";
+      row.appendChild(av);
+      row.appendChild(slot);
+      chatList.appendChild(row);
+
+      const inst = window.MotiBubbles.mountBubble(slot, recipeOverride || currentRecipe, {
+        text,
+        isOutgoing,
+      });
+      mountedBubbles.push(inst);
+      chatList.scrollTop = chatList.scrollHeight;
+    }
+
+    function renderDefaultChat() {
+      clearChat();
+      appendMessage("早安呀！气泡角上的小挂件会慢悠悠地动呢 ✦", false);
+      appendMessage("轻点一下气泡试试看，不同主题的挂件都有专属小机关哦～", true);
+      appendMessage("100 款手绘风大福团子 & 动态机关，轻量化跨端参考实现，戳戳气泡试试看～", false);
+      updateExportCode();
+    }
+
+    function renderShowcase() {
+      clearChat();
+      const picks = presets.slice(0, 6);
+      picks.forEach((p, idx) => appendMessage(`${p.name}：点击气泡触发挂件专属动态 ✦`, idx % 2 === 1, p));
+    }
+
+    function updateExportCode() {
+      const jsonStr = JSON.stringify(currentRecipe, null, 2);
+      const copyBtn = document.getElementById("btn-copy");
+      copyBtn.disabled = false;
+      if (activeTab === "json") {
+        codeOutput.textContent = jsonStr;
+      } else if (activeTab === "sticker") {
+        const slot = currentRecipe.charms?.[activeCorner]
+          || currentRecipe.charms?.topLeft
+          || currentRecipe.charms?.topRight
+          || currentRecipe.charms?.bottomLeft
+          || currentRecipe.charms?.bottomRight;
+        if (!slot || !slot.id) {
+          codeOutput.textContent = "/* 当前四个角都没有选中挂件，请先在右侧挑选任意一款挂件后再复制贴纸代码 */";
+          copyBtn.disabled = true;
+          return;
+        }
+        const sizePx = Math.round(52 * (slot.scale ?? 1));
+        const rot = slot.rotationDeg ?? 0;
+        const ox = slot.offsetX ?? 0;
+        const oy = slot.offsetY ?? 0;
+        const pal = currentRecipe.palette || "sakura";
+        const perfMode = currentRecipe.performance?.mode || "balanced";
+        codeOutput.textContent =
+`<!-- 方式一：一行 HTML 贴到任意卡片 / 头像 / 标题角落，自动变活可点击互动 -->
+<div style="position: relative;">
+  <div data-moti-charm="${slot.id}"
+       data-palette="${pal}"
+       data-size="${sizePx}"
+       data-rotate="${rot}"
+       data-offset-x="${ox}"
+       data-offset-y="${oy}"
+       data-mode="${perfMode}"
+       style="position: absolute; top: -18px; left: -14px;"></div>
+  <!-- 你的任意前端内容 -->
+</div>
+
+<script src="./moti-charms-100.js"><\/script>
+<script src="./moti-bubbles.js"><\/script>
+
+<!-- 方式二：JS 精准挂载到指定容器 -->
+<div id="my-corner"></div>
+<script>
+  MotiBubbles.mountCharm(document.querySelector("#my-corner"), {
+    id: "${slot.id}",
+    palette: "${pal}",
+    size: ${sizePx},
+    rotationDeg: ${rot},
+    offsetX: ${ox},
+    offsetY: ${oy},
+    mode: "${perfMode}"
+  });
+<\/script>`;
+      } else if (activeTab === "ios") {
+        codeOutput.textContent =
+`import SwiftUI
+import MotiBubbles
+
+let recipe = try MotiBubbleRecipe.fromJSON("""
+${jsonStr}
+""")
+
+MotiBubbleView(recipe: recipe, isOutgoing: true) {
+    Text("轻点气泡触发挂件专属动态 ✦")
+}`;
+      } else if (activeTab === "android") {
+        codeOutput.textContent =
+`import androidx.compose.material3.Text
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import com.motibubbles.*
+
+val context = LocalContext.current
+val recipeJson = """
+${jsonStr}
+""".trimIndent()
+val pack = remember { MotiMotionPack.fromAsset(context) }
+val catalog = remember { MotiCharmCatalog.fromAsset(context) }
+val recipe = remember { MotiBubbleRecipe.fromJson(recipeJson) }
+
+MotiBubble(recipe = recipe, pack = pack, catalog = catalog, isOutgoing = true) {
+    Text("轻点气泡触发挂件专属动态 ✦")
+}`;
+      } else {
+        codeOutput.textContent =
+`<link rel="stylesheet" href="./moti-bubbles.css">
+<div id="slot"></div>
+<script src="./moti-charms-100.js"><\/script>
+<script src="./moti-bubbles.js"><\/script>
+<script>
+  MotiBubbles.mountBubble(document.querySelector("#slot"), ${jsonStr}, {
+    text: "轻点气泡触发挂件专属动态 ✦",
+    isOutgoing: true
+  });
+<\/script>`;
+      }
+    }
+
+    function bindEvents() {
+      presets.forEach((p, idx) => {
+        const chip = document.createElement("button");
+        chip.className = "preset-chip" + (idx === 0 ? " active" : "");
+        chip.textContent = p.name;
+        chip.onclick = () => {
+          document.querySelectorAll(".preset-chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          currentRecipe = JSON.parse(JSON.stringify(p));
+          syncControlsFromRecipe();
+          renderDefaultChat();
+        };
+        presetStrip.appendChild(chip);
+      });
+
+      document.querySelectorAll("#corner-tabs .corner-btn").forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll("#corner-tabs .corner-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCorner = btn.dataset.corner;
+          updateCornerLabels();
+          renderCharmPicker();
+          updateExportCode();
+        };
+      });
+
+      document.getElementById("btn-clear-corner").onclick = () => {
+        if (currentRecipe.charms) currentRecipe.charms[activeCorner] = null;
+        updateCornerLabels();
+        renderCharmPicker();
+        renderDefaultChat();
+      };
+
+      document.getElementById("picker-group").addEventListener("change", renderCharmPicker);
+      document.getElementById("picker-search").addEventListener("input", renderCharmPicker);
+
+      const onCornerAdjust = () => {
+        const cur = currentRecipe.charms?.[activeCorner];
+        if (!cur) return;
+        cur.scale = Number(document.getElementById("ctrl-cscale").value);
+        cur.rotationDeg = Number(document.getElementById("ctrl-crot").value);
+        cur.offsetX = Number(document.getElementById("ctrl-cox").value);
+        cur.offsetY = Number(document.getElementById("ctrl-coy").value);
+        updateCornerLabels();
+        renderDefaultChat();
+      };
+      ["ctrl-cscale", "ctrl-crot", "ctrl-cox", "ctrl-coy"].forEach((id) => document.getElementById(id).addEventListener("input", onCornerAdjust));
+
+      const onAppearance = () => {
+        currentRecipe.palette = document.getElementById("ctrl-palette").value;
+        currentRecipe.shape = document.getElementById("ctrl-shape").value;
+        currentRecipe.border.style = document.getElementById("ctrl-border-style").value;
+        currentRecipe.fill.color = document.getElementById("ctrl-fill").value;
+        currentRecipe.border.color = document.getElementById("ctrl-border").value;
+        currentRecipe.textColor = document.getElementById("ctrl-text").value;
+        currentRecipe.motion.entrance = document.getElementById("ctrl-entrance").value;
+        currentRecipe.motion.bubbleIdle = document.getElementById("ctrl-bubble-idle").value;
+        currentRecipe.performance.mode = document.getElementById("ctrl-perf").value;
+        renderDefaultChat();
+      };
+      ["ctrl-palette", "ctrl-shape", "ctrl-border-style", "ctrl-fill", "ctrl-border", "ctrl-text", "ctrl-entrance", "ctrl-bubble-idle", "ctrl-perf"]
+        .forEach((id) => document.getElementById(id).addEventListener("input", onAppearance));
+
+      document.getElementById("btn-send-demo").onclick = () => {
+        demoToggle = !demoToggle;
+        appendMessage(demoToggle ? "叮咚！一条带着灵动小机关的新消息 ✨" : "收到啦，慢悠悠动起来超治愈～", demoToggle);
+      };
+      document.getElementById("btn-send-custom").onclick = () => {
+        const inp = document.getElementById("custom-msg");
+        const val = inp.value.trim();
+        if (!val) return;
+        demoToggle = !demoToggle;
+        appendMessage(val, demoToggle);
+        inp.value = "";
+      };
+      document.getElementById("btn-replay").onclick = () => mountedBubbles.forEach((b) => b.replayEntrance());
+      document.getElementById("btn-showcase").onclick = renderShowcase;
+      document.getElementById("btn-theme").onclick = () => document.getElementById("phone-stage").classList.toggle("dark");
+
+      document.querySelectorAll("#export-tabs .tab-btn").forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll("#export-tabs .tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeTab = btn.dataset.tab;
+          updateExportCode();
+        };
+      });
+
+      document.getElementById("btn-copy").onclick = async () => {
+        updateExportCode();
+        const btn = document.getElementById("btn-copy");
+        if (btn.disabled) return;
+        try {
+          await navigator.clipboard.writeText(codeOutput.textContent);
+          btn.textContent = "已复制 ✓";
+          setTimeout(() => (btn.textContent = "复制代码"), 1400);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(codeOutput);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          btn.textContent = "已选中，请 ⌘C";
+          setTimeout(() => (btn.textContent = "复制代码"), 2000);
+        }
+      };
+
+      setInterval(() => {
+        const st = window.MotiBubbles.getStats();
+        document.getElementById("stat-bubbles").textContent = `气泡: ${st.mountedCount}`;
+        document.getElementById("stat-fps").textContent = st.rafActive ? `帧率: ${st.fps || "--"} fps` : "帧率: 休眠 (0 fps)";
+      }, 450);
+    }
+
+    syncControlsFromRecipe();
+    bindEvents();
+    renderDefaultChat();
+  </script>
+</body>
+</html>

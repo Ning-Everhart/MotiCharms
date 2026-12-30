@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moticharms.dev/spec/moti-recipe.schema.json",
+  "title": "MotiBubbleRecipe",
+  "description": "Cross-platform lightweight animated chat bubble recipe shared by iOS (SwiftUI), Android (Jetpack Compose), and Web.",
+  "type": "object",
+  "required": ["version", "id", "style", "shape", "fill", "border", "motion", "performance"],
+  "properties": {
+    "version": { "type": "string", "const": "1.0" },
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "style": {
+      "type": "string",
+      "enum": ["mochi", "jelly-glass", "starlight-note", "pixel-candy"]
+    },
+    "shape": {
+      "type": "string",
+      "enum": ["rounded", "cat", "bear", "bunny", "cloud", "ticket", "pixel"]
+    },
+    "cornerRadius": { "type": "number", "minimum": 0, "maximum": 36 },
+    "palette": { "type": "string", "enum": ["sakura", "oat", "sky", "silver"] },
+    "fill": {
+      "type": "object",
+      "required": ["type", "color"],
+      "properties": {
+        "type": { "type": "string", "enum": ["solid", "gradient", "glass"] },
+        "color": { "type": "string" },
+        "colorEnd": { "type": "string" },
+        "opacity": { "type": "number", "minimum": 0.1, "maximum": 1.0 },
+        "softShadow": { "type": "boolean" }
+      }
+    },
+    "border": {
+      "type": "object",
+      "required": ["enabled", "width", "color", "style"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "width": { "type": "number", "minimum": 0, "maximum": 6 },
+        "color": { "type": "string" },
+        "colorEnd": { "type": "string" },
+        "style": { "type": "string", "enum": ["solid", "dashed", "dotted", "double"] }
+      }
+    },
+    "textColor": { "type": "string" },
+    "charms": {
+      "type": "object",
+      "properties": {
+        "topLeft": { "$ref": "#/$defs/charmSlot" },
+        "topRight": { "$ref": "#/$defs/charmSlot" },
+        "bottomLeft": { "$ref": "#/$defs/charmSlot" },
+        "bottomRight": { "$ref": "#/$defs/charmSlot" }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "required": ["entrance", "bubbleIdle", "charmIdle", "tap", "speed", "intensity"],
+      "properties": {
+        "entrance": {
+          "type": "string",
+          "enum": ["none", "jelly-pop", "float-in", "breeze-in", "glow-fade"]
+        },
+        "bubbleIdle": {
+          "type": "string",
+          "enum": ["none", "breathe", "border-flow", "dash-march", "jelly-sway", "ear-twitch", "shimmer-sheen"]
+        },
+        "charmIdle": {
+          "type": "string",
+          "enum": ["none", "gentle", "lively", "twinkle"]
+        },
+        "tap": {
+          "type": "string",
+          "enum": ["none", "squish-sparkle", "happy-hop", "heart-burst"]
+        },
+        "speed": { "type": "number", "minimum": 0.4, "maximum": 2.0 },
+        "intensity": { "type": "number", "minimum": 0.2, "maximum": 1.6 }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "required": ["mode", "pauseOffscreen", "respectReducedMotion", "maxActiveInList"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["vivid", "balanced", "eco"] },
+        "pauseOffscreen": { "type": "boolean" },
+        "respectReducedMotion": { "type": "boolean" },
+        "maxActiveInList": { "type": "integer", "minimum": 1, "maximum": 30 }
+      }
+    }
+  },
+  "$defs": {
+    "charmSlot": {
+      "type": ["object", "null"],
+      "properties": {
+        "id": { "type": "string" },
+        "primaryColor": { "type": "string" },
+        "accentColor": { "type": "string" },
+        "strokeColor": { "type": "string" },
+        "scale": { "type": "number", "minimum": 0.6, "maximum": 1.5 },
+        "offsetX": { "type": "number", "minimum": -24, "maximum": 24 },
+        "offsetY": { "type": "number", "minimum": -24, "maximum": 24 },
+        "rotationDeg": { "type": "number", "minimum": -45, "maximum": 45 }
+      },
+      "required": ["id"]
+    }
+  }
+}

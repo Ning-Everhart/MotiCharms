@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotiCharms · 30 款麻薯大福可动挂件展示台</title>
+  <style>
+    :root {
+      --bg: #faf7fa;
+      --card: #ffffff;
+      --line: #efe8ef;
+      --text: #564850;
+      --muted: #9a8b94;
+      --accent: #e8a4b8;
+    }
+    body.dark {
+      --bg: #1b1821;
+      --card: #24202c;
+      --line: #363042;
+      --text: #f3edf2;
+      --muted: #a99ca7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 22px;
+      background: color-mix(in srgb, var(--card) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .title-wrap { display: flex; align-items: center; gap: 10px; }
+    .title-wrap h1 { margin: 0; font-size: 16px; }
+    .pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(232, 164, 184, 0.18);
+      color: #b56880;
+      font-weight: 600;
+    }
+    body.dark .pill { color: #f4b7c9; }
+    .toolbar { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .filter-bar {
+      max-width: 1180px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cat-tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+    .count-note { font-size: 12px; color: var(--muted); }
+    main {
+      max-width: 1180px;
+      margin: 16px auto 52px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 980px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { main { grid-template-columns: 1fr; } }
+    .charm-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px 18px 18px;
+      box-shadow: 0 6px 22px rgba(85, 65, 80, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-head h2 { margin: 0; font-size: 14.5px; }
+    .meta-tags { display: flex; gap: 6px; align-items: center; }
+    .num {
+      font-size: 11px;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--line) 75%, transparent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      min-height: 36px;
+    }
+    .zoom-stage {
+      height: 144px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--bg) 78%, var(--card));
+      border: 1px dashed var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+    }
+    .zoom-stage:hover { border-color: var(--accent); }
+    .zoom-stage svg {
+      width: 116px;
+      height: 116px;
+      overflow: visible;
+    }
+    .tap-tag {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .mini-preview {
+      padding: 20px 14px 12px;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--bg) 88%, var(--card));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .sample-bubble {
+      position: relative;
+      padding: 10px 15px;
+      border-radius: 18px;
+      font-size: 12.8px;
+      line-height: 1.45;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 4px 14px rgba(105, 85, 98, 0.06);
+      transition: transform 0.14s ease;
+    }
+    .mini-charm-mount {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      top: -21px;
+      left: -12px;
+      pointer-events: none;
+    }
+    .mini-charm-mount.right {
+      left: auto;
+      right: -12px;
+    }
+    .mini-charm-mount svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .card-actions {
+      display: flex;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .card-actions .mini-btn {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .card-actions .mini-btn:hover {
+      border-color: var(--accent);
+      color: #b56880;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-wrap">
+      <h1>MotiCharms · 麻薯大福可动挂件库 (30 款)</h1>
+      <span class="pill" id="fps-badge">30fps 均衡省电</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn active" data-palette="sakura">柔粉樱花</button>
+      <button class="btn" data-palette="oat">燕麦奶咖</button>
+      <button class="btn" data-palette="sky">晴空浅蓝</button>
+      <button class="btn" data-palette="silver">月光冷银</button>
+      <button class="btn" id="btn-perf">档位: 30fps</button>
+      <button class="btn" id="btn-dark">夜色底</button>
+      <button class="btn active" id="btn-poke-all">一起戳一下 ✦</button>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <div class="cat-tabs" id="cat-tabs">
+      <button class="btn active" data-cat="all">全部 (30)</button>
+      <button class="btn" data-cat="pets">萌宠大福 (6)</button>
+      <button class="btn" data-cat="sweets">甜品饮品 (4)</button>
+      <button class="btn" data-cat="sky">星月天气 (4)</button>
+      <button class="btn" data-cat="daily">治愈小物 (4)</button>
+      <button class="btn" data-cat="park">游乐园梦幻 (4)</button>
+      <button class="btn" data-cat="forest">森系果蔬 (4)</button>
+      <button class="btn" data-cat="magic">魔法节日 (4)</button>
+    </div>
+    <span class="count-note" id="count-note">点击任意放大团子或下方气泡体验专属反应</span>
+  </div>
+
+  <main id="grid"></main>
+
+  <script>
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const TWO_PI = Math.PI * 2;
+
+    const PALETTES = {
+      sakura: {
+        stroke: "#9E8D93",
+        fill: "#FFFCFD",
+        bubbleBg: "#FFF9FB",
+        bubbleBorder: "#F2D5DF",
+        bubbleText: "#6E5A63",
+        blush: "#FADCE4",
+        accent: "#F7C5D6",
+        gold: "#FCE3A6",
+        softYellow: "#FFF4C8",
+        leaf: "#C5E6CA",
+        lavender: "#E4D8F8",
+        foxTint: "#FAD7B8",
+        bearTint: "#EED5BE",
+        whaleTint: "#CDE6F8",
+        tea: "#EFE0CF",
+        caramel: "#E5B48A",
+        berry: "#F49CB2",
+        mint: "#CFECE2",
+      },
+      oat: {
+        stroke: "#968579",
+        fill: "#FFFDF9",
+        bubbleBg: "#FCF9F4",
+        bubbleBorder: "#E8DACB",
+        bubbleText: "#6B5A4E",
+        blush: "#F8D8CE",
+        accent: "#EBC5A8",
+        gold: "#F7DC9C",
+        softYellow: "#FDF0C2",
+        leaf: "#CDE0C8",
+        lavender: "#E2D7E8",
+        foxTint: "#F2CCA6",
+        bearTint: "#E6C7A8",
+        whaleTint: "#D2E2EC",
+        tea: "#E8D2BA",
+        caramel: "#D9A679",
+        berry: "#EAA09C",
+        mint: "#D6E6D9",
+      },
+      sky: {
+        stroke: "#8295A6",
+        fill: "#FCFEFF",
+        bubbleBg: "#F6FAFD",
+        bubbleBorder: "#CFE2F2",
+        bubbleText: "#516578",
+        blush: "#FADCE4",
+        accent: "#C2DFF7",
+        gold: "#FCE4A8",
+        softYellow: "#FFF5CB",
+        leaf: "#C4E6D6",
+        lavender: "#DFD9F6",
+        foxTint: "#F7D9BC",
+        bearTint: "#EAD8C8",
+        whaleTint: "#C3E2FA",
+        tea: "#DCEBF5",
+        caramel: "#E3BC98",
+        berry: "#F2A4BC",
+        mint: "#CBECE5",
+      },
+      silver: {
+        stroke: "#8D93A3",
+        fill: "#FCFDFE",
+        bubbleBg: "#F6F7FA",
+        bubbleBorder: "#D6DBE6",
+        bubbleText: "#575D6E",
+        blush: "#F4D5E0",
+        accent: "#CFD6E6",
+        gold: "#EFE4B8",
+        softYellow: "#F8F2D6",
+        leaf: "#CFDCD8",
+        lavender: "#DDDCEB",
+        foxTint: "#DFE3ED",
+        bearTint: "#DDE0EA",
+        whaleTint: "#D3DFEE",
+        tea: "#E3E7F0",
+        caramel: "#CFC7D4",
+        berry: "#E5B4C6",
+        mint: "#D4E4E2",
+      },
+    };
+
+    let currentPalette = "sakura";
+    let currentCat = "all";
+    let perfMode = "balanced";
+    let uid = 1;
+    const instances = [];
+
+    function el(tag, attrs = {}) {
+      const n = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v !== undefined && v !== null) n.setAttribute(k, String(v));
+      }
+      return n;
+    }
+
+    function frac(x) { const f = x - Math.floor(x); return f < 0 ? f + 1 : f; }
+
+    function blinkScaleY(phase) {
+      const p = frac(phase);
+      if (p < 0.87 || p > 0.96) return 1;
+      if (p <= 0.915) return 1 - 0.88 * Math.sin(((p - 0.87) / 0.045) * Math.PI * 0.5);
+      return 0.12 + 0.88 * Math.sin(((p - 0.915) / 0.045) * Math.PI * 0.5);
+    }
+
+    function makeMochiEyes(st, cx = 5.8, cy = 1.1, r = 1.45, sw = 1.5) {
+      const dots = el("g");
+      dots.appendChild(el("circle", { cx: -cx, cy, r, fill: st }));
+      dots.appendChild(el("circle", { cx, cy, r, fill: st }));
+
+      const winkLeft = el("g", { opacity: "0" });
+      winkLeft.appendChild(el("path", {
+        d: `M ${-cx - 1.4} ${cy - 1.4} L ${-cx + 1.3} ${cy} L ${-cx - 1.4} ${cy + 1.4}`,
+        fill: "none", stroke: st, "stroke-width": sw, "stroke-linecap": "round", "stroke-linejoin": "round",
+      }));
+      winkLeft.appendChild(el("circle", { cx, cy, r, fill: st }));
+
+      const winkBoth = el("g", { opacity: "0" });
+      winkBoth.appendChild(el("path", {
+        d: `M ${-cx - 1.4} ${cy - 1.4} L ${-cx + 1.3} ${cy} L ${-cx - 1.4} ${cy + 1.4}`,
+        fill: "none", stroke: st, "stroke-width": sw, "stroke-linecap": "round", "stroke-linejoin": "round",
+      }));
+      winkBoth.appendChild(el("path", {
+        d: `M ${cx + 1.4} ${cy - 1.4} L ${cx - 1.3} ${cy} L ${cx + 1.4} ${cy + 1.4}`,
+        fill: "none", stroke: st, "stroke-width": sw, "stroke-linecap": "round", "stroke-linejoin": "round",
+      }));
+
+      return { dots, winkLeft, winkBoth };
+    }
+
+    const CHARM_DEFS = [
+      // ==================== 1. 萌宠大福 (6) ====================
+      {
+        id: "mochi-wink-cat-live",
+        cat: "pets",
+        num: "#01",
+        name: "眨眼大福小奶猫",
+        desc: "一笔画扁圆大福猫团，软软轻呼吸 + 自然单眼 Wink > ●；戳一下 Q 弹变 > < 冒小爱心。",
+        sampleText: "软软糯糯地扒在气泡角上眨眼睛～",
+        align: "left",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const outlineD = "M-14,7 C-16,3 -15,-3 -12,-7 L-10,-12 C-8,-13 -5,-11 -4,-9 C-1,-10 2,-10 5,-9 C7,-12 10,-13 11,-11 L13,-6 C16,-2 16,4 14,7 C11,9 -11,9 -14,7 Z";
+          root.appendChild(el("path", { d: outlineD, fill: p.fill, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("circle", { cx: -7.5, cy: 2.0, r: 3.4, fill: p.blush, opacity: "0.75" }));
+          root.appendChild(el("circle", { cx: 7.5, cy: 2.0, r: 3.4, fill: p.blush, opacity: "0.75" }));
+          const eyes = makeMochiEyes(p.stroke, 5.8, 1.1, 1.45, 1.5);
+          root.appendChild(eyes.dots);
+          root.appendChild(eyes.winkLeft);
+          root.appendChild(eyes.winkBoth);
+          const heart = el("path", {
+            d: "M0,-14 C0,-15.8 -2.6,-16.8 -3,-15 C-3.4,-13.2 0,-11 0,-11 C0,-11 3.4,-13.2 3,-15 C2.6,-16.8 0,-15.8 0,-14 Z",
+            fill: p.accent, opacity: "0",
+          });
+          svg.appendChild(root);
+          svg.appendChild(heart);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const br = Math.sin((t * TWO_PI) / 3.2);
+              let sx = 1 + br * 0.032, sy = 1 - br * 0.035, rot = Math.sin((t * TWO_PI) / 4.8) * 1.8, ty = 0;
+              const wc = frac(t / 4.2);
+              let mode = (wc > 0.68 && wc < 0.90) ? "winkLeft" : "dots";
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                const d = Math.exp(-u * 4.0) * Math.sin(u * Math.PI * 3);
+                sx += d * 0.12; sy -= d * 0.11; ty -= Math.sin(u * Math.PI) * 3.8;
+                mode = u < 0.85 ? "winkBoth" : mode;
+                heart.setAttribute("opacity", (Math.sin(u * Math.PI) * 0.9).toFixed(2));
+                heart.setAttribute("transform", `translate(0 ${(-u * 7).toFixed(1)})`);
+              } else heart.setAttribute("opacity", "0");
+              root.setAttribute("transform", `translate(0 ${(8.5 + ty).toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -8.5)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkLeft.setAttribute("opacity", mode === "winkLeft" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+              if (mode === "dots") eyes.dots.setAttribute("transform", `translate(0 1.1) scale(1 ${blinkScaleY(t / 3.6).toFixed(3)}) translate(0 -1.1)`);
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-flop-bunny-live",
+        cat: "pets",
+        num: "#02",
+        name: "晃耳大福小兔团",
+        desc: "大福扁圆留白脸 + 修长圆润双兔耳轻柔错拍摇晃；戳一下双耳欢快弹摇 + 切 > <。",
+        sampleText: "长耳朵大福小兔一晃一晃的 ✦",
+        align: "left",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -24 48 46" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const earL = el("g");
+          earL.appendChild(el("path", { d: "M-8.2,-7.5 C-11.5,-13.5 -10.8,-21.2 -7.2,-21.6 C-3.8,-22.0 -2.2,-14.8 -3.4,-8.2 Z", fill: p.fill, stroke: p.stroke, "stroke-width": "1.85" }));
+          earL.appendChild(el("path", { d: "M-7.4,-10.2 C-8.8,-14.2 -8.4,-18.4 -6.8,-18.6 C-5.4,-18.8 -4.8,-14.5 -5.4,-10.4 Z", fill: p.blush, opacity: "0.75" }));
+          const earR = el("g");
+          earR.appendChild(el("path", { d: "M3.4,-8.2 C2.2,-14.8 4.4,-21.8 8.0,-21.2 C11.6,-20.6 12.2,-13.2 8.2,-7.5 Z", fill: p.fill, stroke: p.stroke, "stroke-width": "1.85" }));
+          earR.appendChild(el("path", { d: "M5.4,-10.4 C4.8,-14.5 5.8,-18.4 7.4,-18.2 C9.0,-18.0 9.0,-13.8 7.4,-10.2 Z", fill: p.blush, opacity: "0.75" }));
+          root.appendChild(earL);
+          root.appendChild(earR);
+          root.appendChild(el("path", { d: "M-13.5,7.2 C-16.0,3.4 -15.0,-3.8 -10.5,-7.5 C-6.0,-10.2 6.0,-10.2 10.5,-7.5 C15.0,-3.8 16.0,3.4 13.5,7.2 C10.2,9.2 -10.2,9.2 -13.5,7.2 Z", fill: p.fill, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("circle", { cx: -7.6, cy: 2.3, r: 3.3, fill: p.blush, opacity: "0.75" }));
+          root.appendChild(el("circle", { cx: 7.6, cy: 2.3, r: 3.3, fill: p.blush, opacity: "0.75" }));
+          root.appendChild(el("ellipse", { cx: 0, cy: 2.6, rx: 1.0, ry: 0.72, fill: p.stroke, opacity: "0.78" }));
+          const eyes = makeMochiEyes(p.stroke, 5.6, 1.3, 1.45, 1.5);
+          root.appendChild(eyes.dots);
+          root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const br = Math.sin((t * TWO_PI) / 3.4);
+              let sx = 1 + br * 0.025, sy = 1 - br * 0.028, ty = 0;
+              let eL = Math.sin((t * TWO_PI) / 2.8) * 6.0 - 2.0;
+              let eR = -Math.sin(((t + 0.4) * TWO_PI) / 2.8) * 7.0 + 4.0;
+              let mode = "dots";
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                ty -= Math.sin(u * Math.PI) * 4.5;
+                eL -= Math.sin(u * Math.PI * 2) * 14;
+                eR += Math.sin(u * Math.PI * 2) * 14;
+                sx = 1 - Math.sin(u * Math.PI * 2) * 0.06;
+                sy = 1 + Math.sin(u * Math.PI * 2) * 0.06;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 ${(8.5 + ty).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -8.5)`);
+              earL.setAttribute("transform", `rotate(${eL.toFixed(2)} -6 -8)`);
+              earR.setAttribute("transform", `rotate(${eR.toFixed(2)} 6 -8)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+              eyes.dots.setAttribute("transform", `translate(0 1.3) scale(1 ${blinkScaleY((t + 1.2) / 3.8).toFixed(3)}) translate(0 -1.3)`);
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-fox-tail-live",
+        cat: "pets",
+        num: "#03",
+        name: "摇尾麻薯小狐团",
+        desc: "一笔画小狐团 + 完整闭合毛茸茸白尖大尾巴开心轻摇；戳一下飞快摇尾 + > <。",
+        sampleText: "小狐狸团子在气泡边偷偷摇尾巴～",
+        align: "left",
+        build(p) {
+          const cid = `mf-${uid++}`, tcid = `mft-${uid++}`;
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const foxD = "M-14.4,7 C-16.8,3.2 -16,-2.5 -13,-6.5 L-13.2,-12.8 C-11.6,-14.6 -7.2,-12.4 -4.5,-9.2 C-1.5,-10.1 1.5,-10.1 4.5,-9.2 C7.2,-12.4 11.6,-14.6 13.2,-12.8 L13,-6.5 C16,-2.5 16.8,3.2 14.4,7 C11,9.2 -11,9.2 -14.4,7 Z";
+          const tailD = "M11.5,5.2 C18.8,4.6 22.8,-2.8 18.2,-6.8 C14.6,-9.2 11.8,-3.5 10.5,1.2 Z";
+          const defs = el("defs");
+          const cp = el("clipPath", { id: cid }); cp.appendChild(el("path", { d: foxD }));
+          const tcp = el("clipPath", { id: tcid }); tcp.appendChild(el("path", { d: tailD }));
+          defs.appendChild(cp); defs.appendChild(tcp); svg.appendChild(defs);
+
+          const tail = el("g");
+          tail.appendChild(el("path", { d: tailD, fill: p.foxTint }));
+          const tailTip = el("g", { "clip-path": `url(#${tcid})` });
+          tailTip.appendChild(el("path", { d: "M13.5,-9.5 L23.5,-9.5 L23.5,-1.2 Q19.5,-2.8 17.2,-1.0 Q15.0,-3.2 13.5,-1.8 Z", fill: p.fill }));
+          tail.appendChild(tailTip);
+          tail.appendChild(el("path", { d: tailD, fill: "none", stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(tail);
+
+          root.appendChild(el("path", { d: foxD, fill: p.fill }));
+          const masked = el("g", { "clip-path": `url(#${cid})` });
+          masked.appendChild(el("path", { d: "M-19,-16 L19,-16 L19,1.8 C12,-0.5 6,-0.2 0,3.2 C-6,-0.2 -12,-0.5 -19,1.8 Z", fill: p.foxTint, opacity: "0.85" }));
+          root.appendChild(masked);
+          root.appendChild(el("path", { d: foxD, fill: "none", stroke: p.stroke, "stroke-width": "1.9" }));
+          root.appendChild(el("circle", { cx: -7.8, cy: 2.6, r: 3.1, fill: p.blush, opacity: "0.75" }));
+          root.appendChild(el("circle", { cx: 7.8, cy: 2.6, r: 3.1, fill: p.blush, opacity: "0.75" }));
+          root.appendChild(el("ellipse", { cx: 0, cy: 3.5, rx: 1.15, ry: 0.8, fill: p.stroke }));
+          const eyes = makeMochiEyes(p.stroke, 5.9, 1.6, 1.5, 1.55);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkLeft); root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              let wagFreq = 2.2, wagAmp = 12, ty = 0, mode = frac(t / 4.6) > 0.55 ? "winkLeft" : "dots";
+              if (tapAge !== null && tapAge < 0.78) {
+                const u = tapAge / 0.78;
+                wagFreq = 6.8; wagAmp = 22; ty = -Math.sin(u * Math.PI) * 3.5;
+                mode = u < 0.85 ? "winkBoth" : "winkLeft";
+              }
+              tail.setAttribute("transform", `rotate(${(Math.sin(t * TWO_PI * wagFreq) * wagAmp).toFixed(2)} 12 3)`);
+              const br = Math.sin((t * TWO_PI) / 3.3);
+              root.setAttribute("transform", `translate(0 ${(8.5 + ty).toFixed(2)}) scale(${(1 + br * 0.025).toFixed(4)} ${(1 - br * 0.028).toFixed(4)}) translate(0 -8.5)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkLeft.setAttribute("opacity", mode === "winkLeft" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-bear-live",
+        cat: "pets",
+        num: "#04",
+        name: "呼噜大福小熊团",
+        desc: "一笔画圆耳奶咖小熊大福，偶尔软软歪头呼吸；戳一下 Q 弹变 > < 并冒出一颗暖金小星星。",
+        sampleText: "小熊团子暖乎乎地陪你聊天 🐻",
+        align: "left",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const bearD = "M-13.5,7 C-16,3.2 -15.2,-2.8 -12,-6.5 C-14.2,-9.2 -12.6,-13.2 -9,-12.8 C-6.4,-12.5 -5,-10.2 -4.8,-9 C-1.8,-9.8 1.8,-9.8 4.8,-9 C5,-10.2 6.4,-12.5 9,-12.8 C12.6,-13.2 14.2,-9.2 12,-6.5 C15.2,-2.8 16,3.2 13.5,7 C10.5,9.2 -10.5,9.2 -13.5,7 Z";
+          root.appendChild(el("path", { d: bearD, fill: p.bearTint, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("ellipse", { cx: 0, cy: 3.4, rx: 4.5, ry: 3.1, fill: p.fill, opacity: "0.9" }));
+          root.appendChild(el("circle", { cx: -7.8, cy: 2.2, r: 3.1, fill: p.blush, opacity: "0.75" }));
+          root.appendChild(el("circle", { cx: 7.8, cy: 2.2, r: 3.1, fill: p.blush, opacity: "0.75" }));
+          root.appendChild(el("ellipse", { cx: 0, cy: 2.5, rx: 1.35, ry: 0.95, fill: p.stroke }));
+          const eyes = makeMochiEyes(p.stroke, 5.6, 0.8, 1.45, 1.5);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          const star = el("path", { d: "M0,-16 L1.3,-13 L4.3,-11.7 L1.3,-10.4 L0,-7.4 L-1.3,-10.4 L-4.3,-11.7 L-1.3,-13 Z", fill: p.gold, stroke: p.stroke, "stroke-width": "1.1", opacity: "0" });
+          svg.appendChild(root); svg.appendChild(star);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const br = Math.sin((t * TWO_PI) / 3.5);
+              let sx = 1 + br * 0.03, sy = 1 - br * 0.032, rot = Math.sin((t * TWO_PI) / 5.2) * 3.2, ty = 0, mode = "dots";
+              if (tapAge !== null && tapAge < 0.75) {
+                const u = tapAge / 0.75;
+                const d = Math.exp(-u * 4) * Math.sin(u * Math.PI * 3);
+                sx += d * 0.12; sy -= d * 0.10; ty = -Math.sin(u * Math.PI) * 3.5;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+                star.setAttribute("opacity", Math.sin(u * Math.PI).toFixed(2));
+                star.setAttribute("transform", `translate(0 ${(-u * 6).toFixed(1)})`);
+              } else star.setAttribute("opacity", "0");
+              root.setAttribute("transform", `translate(0 ${(8.5 + ty).toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -8.5)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+              eyes.dots.setAttribute("transform", `translate(0 0.8) scale(1 ${blinkScaleY((t + 0.8) / 4.0).toFixed(3)}) translate(0 -0.8)`);
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-bird-live",
+        cat: "pets",
+        num: "#05",
+        name: "扑翅大福小圆鸟",
+        desc: "圆滚滚雪白团雀 + 两侧小翅膀时不时扑棱轻拍；戳一下开心小蹦切 > < 并冒出音符 ♪。",
+        sampleText: "啾啾！小圆鸟带着好消息飞来啦 ♪",
+        align: "right",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const wingL = el("path", { d: "M-12.5,0 C-17,-1 -18.5,4 -15,6 C-13,7 -11.5,4.5 -11.5,2 Z", fill: p.fill, stroke: p.stroke, "stroke-width": "1.8" });
+          const wingR = el("path", { d: "M12.5,0 C17,-1 18.5,4 15,6 C13,7 11.5,4.5 11.5,2 Z", fill: p.fill, stroke: p.stroke, "stroke-width": "1.8" });
+          root.appendChild(wingL); root.appendChild(wingR);
+          root.appendChild(el("path", { d: "M-12.5,7 C-15,3 -14,-5 -9,-8.5 C-5,-11.2 5,-11.2 9,-8.5 C14,-5 15,3 12.5,7 C9.5,9.4 -9.5,9.4 -12.5,7 Z", fill: p.fill, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("circle", { cx: -7.2, cy: 2.2, r: 3.1, fill: p.blush, opacity: "0.78" }));
+          root.appendChild(el("circle", { cx: 7.2, cy: 2.2, r: 3.1, fill: p.blush, opacity: "0.78" }));
+          // Tiny yellow beak
+          root.appendChild(el("path", { d: "M-2.2,1.6 L2.2,1.6 L0,4.2 Z", fill: p.gold, stroke: p.stroke, "stroke-width": "1.3" }));
+          const eyes = makeMochiEyes(p.stroke, 5.4, 0.4, 1.4, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          const note = el("text", { x: 10, y: -10, "font-size": "9.5", "font-weight": "700", fill: p.stroke, opacity: "0" });
+          note.textContent = "♪";
+          svg.appendChild(root); svg.appendChild(note);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const pFlap = frac(t / 3.4);
+              let flap = (pFlap > 0.72 && pFlap < 0.94) ? Math.sin(((pFlap - 0.72) / 0.22) * TWO_PI * 2) * 18 : Math.sin((t * TWO_PI) / 2.2) * 4;
+              let ty = Math.sin((t * TWO_PI) / 2.8) * 0.7, mode = "dots";
+              if (tapAge !== null && tapAge < 0.75) {
+                const u = tapAge / 0.75;
+                flap = Math.sin(u * TWO_PI * 4) * 28;
+                ty = -Math.sin(u * Math.PI) * 5.2;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+                note.setAttribute("opacity", Math.sin(u * Math.PI).toFixed(2));
+                note.setAttribute("transform", `translate(${(u * 4).toFixed(1)} ${(-u * 7).toFixed(1)})`);
+              } else note.setAttribute("opacity", "0");
+              root.setAttribute("transform", `translate(0 ${ty.toFixed(2)})`);
+              wingL.setAttribute("transform", `rotate(${(-flap).toFixed(1)} -12 2)`);
+              wingR.setAttribute("transform", `rotate(${flap.toFixed(1)} 12 2)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+              eyes.dots.setAttribute("transform", `translate(0 0.4) scale(1 ${blinkScaleY((t + 1.5) / 3.6).toFixed(3)}) translate(0 -0.4)`);
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-whale-live",
+        cat: "pets",
+        num: "#06",
+        name: "喷水大福小蓝鲸",
+        desc: "扁圆软萌小鲸鱼团子，头顶小水花周期性轻轻冒起；戳一下喷出两颗高高水珠 + 开心 > <。",
+        sampleText: "噗噜！小蓝鲸在气泡上冒小水花 🐳",
+        align: "right",
+        build(p) {
+          const cid = `mw-${uid++}`;
+          const svg = el("svg", { viewBox: "-24 -24 48 46" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const whaleD = "M-14.5,6.5 C-16.5,2 -14.5,-7.5 -3,-8.5 C6,-9.2 12.5,-4 13.5,2 C15.8,-1.5 18.8,-2.5 19.5,0.5 C19.8,2.5 17,4 14.2,5.5 C11,9 -10.5,9.2 -14.5,6.5 Z";
+          const defs = el("defs");
+          const cp = el("clipPath", { id: cid }); cp.appendChild(el("path", { d: whaleD }));
+          defs.appendChild(cp); svg.appendChild(defs);
+
+          const spout = el("g", { fill: "none", stroke: p.stroke, "stroke-width": "1.55", "stroke-linecap": "round" });
+          spout.appendChild(el("path", { d: "M-2,-9 Q-2.5,-15 -7,-16" }));
+          spout.appendChild(el("path", { d: "M-2,-9 Q-1.5,-15 3,-16" }));
+          const dropL = el("circle", { cx: -8.5, cy: -14.5, r: 1.5, fill: p.whaleTint, stroke: p.stroke, "stroke-width": "1.1" });
+          const dropR = el("circle", { cx: 4.5, cy: -14.5, r: 1.5, fill: p.whaleTint, stroke: p.stroke, "stroke-width": "1.1" });
+          spout.appendChild(dropL); spout.appendChild(dropR);
+          root.appendChild(spout);
+
+          root.appendChild(el("path", { d: whaleD, fill: p.whaleTint }));
+          const belly = el("g", { "clip-path": `url(#${cid})` });
+          belly.appendChild(el("path", { d: "M-18,3.2 Q-2,1 14,4.5 L14,12 L-18,12 Z", fill: p.fill }));
+          root.appendChild(belly);
+          root.appendChild(el("path", { d: whaleD, fill: "none", stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("circle", { cx: -9.5, cy: 2.5, r: 2.9, fill: p.blush, opacity: "0.75" }));
+          root.appendChild(el("circle", { cx: 3.5, cy: 2.5, r: 2.9, fill: p.blush, opacity: "0.75" }));
+          const eyes = makeMochiEyes(p.stroke, 4.8, 1.0, 1.4, 1.45);
+          const eyeShift = el("g", { transform: "translate(-3 0)" });
+          eyeShift.appendChild(eyes.dots); eyeShift.appendChild(eyes.winkBoth);
+          root.appendChild(eyeShift);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const sp = frac(t / 3.2);
+              let spoutScale = sp < 0.45 ? Math.sin((sp / 0.45) * Math.PI) : 0;
+              let ty = Math.sin((t * TWO_PI) / 3.2) * 1.1, mode = "dots";
+              if (tapAge !== null && tapAge < 0.78) {
+                const u = tapAge / 0.78;
+                spoutScale = 1.25 * Math.sin(u * Math.PI);
+                ty -= Math.sin(u * Math.PI) * 3.2;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              spout.setAttribute("transform", `translate(-2 -9) scale(${(0.3 + spoutScale * 0.8).toFixed(2)}) translate(2 9)`);
+              spout.setAttribute("opacity", Math.min(1, spoutScale * 1.2).toFixed(2));
+              root.setAttribute("transform", `translate(0 ${ty.toFixed(2)})`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+
+      // ==================== 2. 甜品饮品 (4) ====================
+      {
+        id: "mochi-boba-live",
+        cat: "sweets",
+        num: "#07",
+        name: "冒热气大福小奶茶",
+        desc: "圆扁麻薯奶盖杯 + 两缕轻淡热气缓缓上浮；戳一下 Q 弹切 > <、珍珠跟着小蹦。",
+        sampleText: "分你一半三分糖暖暖小奶茶 🧋",
+        align: "right",
+        build(p) {
+          const cid = `mb-${uid++}`;
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const cupD = "M-11,-5 C-11,-11 11,-11 11,-5 L9.2,9 C8.8,11.5 6.5,12.5 0,12.5 C-6.5,12.5 -8.8,11.5 -9.2,9 Z";
+          const defs = el("defs");
+          const cp = el("clipPath", { id: cid }); cp.appendChild(el("path", { d: cupD }));
+          defs.appendChild(cp); svg.appendChild(defs);
+          const steam1 = el("path", { d: "M-6,-13 Q-8,-15.5 -5.5,-18", fill: "none", stroke: p.stroke, "stroke-width": "1.35" });
+          const steam2 = el("path", { d: "M6,-13.5 Q8,-16 5.5,-18.5", fill: "none", stroke: p.stroke, "stroke-width": "1.35" });
+          root.appendChild(el("path", { d: "M0,-9 L2.5,-16 L5.2,-15.2 L2.8,-9 Z", fill: p.accent, stroke: p.stroke, "stroke-width": "1.65" }));
+          root.appendChild(el("path", { d: cupD, fill: p.fill }));
+          const masked = el("g", { "clip-path": `url(#${cid})` });
+          masked.appendChild(el("rect", { x: -14, y: -3.5, width: 28, height: 18, fill: p.tea }));
+          const pearls = el("g");
+          pearls.appendChild(el("circle", { cx: -4.2, cy: 9.2, r: 1.7, fill: p.stroke, opacity: "0.85" }));
+          pearls.appendChild(el("circle", { cx: 0, cy: 9.8, r: 1.7, fill: p.stroke, opacity: "0.85" }));
+          pearls.appendChild(el("circle", { cx: 4.2, cy: 9.2, r: 1.7, fill: p.stroke, opacity: "0.85" }));
+          masked.appendChild(pearls);
+          root.appendChild(masked);
+          root.appendChild(el("path", { d: cupD, fill: "none", stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("circle", { cx: -6.2, cy: 3.4, r: 2.6, fill: p.blush, opacity: "0.78" }));
+          root.appendChild(el("circle", { cx: 6.2, cy: 3.4, r: 2.6, fill: p.blush, opacity: "0.78" }));
+          const eyes = makeMochiEyes(p.stroke, 4.4, 2.2, 1.35, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(steam1); svg.appendChild(steam2); svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const s1 = frac(t / 2.2), s2 = frac((t + 1.1) / 2.2);
+              steam1.setAttribute("transform", `translate(0 ${(-s1 * 4.5).toFixed(1)})`);
+              steam1.setAttribute("opacity", (Math.sin(s1 * Math.PI) * 0.6).toFixed(2));
+              steam2.setAttribute("transform", `translate(0 ${(-s2 * 4.5).toFixed(1)})`);
+              steam2.setAttribute("opacity", (Math.sin(s2 * Math.PI) * 0.6).toFixed(2));
+              const br = Math.sin((t * TWO_PI) / 3.3);
+              let sx = 1 + br * 0.02, sy = 1 - br * 0.022, pearlY = 0, mode = "dots";
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                const d = Math.exp(-u * 4) * Math.sin(u * Math.PI * 3);
+                sx += d * 0.11; sy -= d * 0.10; pearlY = -Math.sin(u * Math.PI) * 3.2; mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 12.5) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -12.5)`);
+              pearls.setAttribute("transform", `translate(0 ${pearlY.toFixed(2)})`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+              eyes.dots.setAttribute("transform", `translate(0 2.2) scale(1 ${blinkScaleY((t + 0.6) / 3.9).toFixed(3)}) translate(0 -2.2)`);
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-cake-live",
+        cat: "sweets",
+        num: "#08",
+        name: "晃草莓麻薯小蛋糕",
+        desc: "软乎乎奶油蛋糕大福 + 顶上一颗小草莓随呼吸微微点头轻晃；戳一下草莓蹦起 + > <。",
+        sampleText: "今天也要吃一口甜甜草莓小蛋糕 🍰",
+        align: "left",
+        build(p) {
+          const cid = `mc-${uid++}`;
+          const svg = el("svg", { viewBox: "-24 -24 48 46" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const cakeD = "M-13,8 C-14,4 -13.5,-4 -11,-7 C-7,-10 7,-10 11,-7 C13.5,-4 14,4 13,8 C10,10 -10,10 -13,8 Z";
+          const defs = el("defs");
+          const cp = el("clipPath", { id: cid }); cp.appendChild(el("path", { d: cakeD }));
+          defs.appendChild(cp); svg.appendChild(defs);
+
+          root.appendChild(el("path", { d: cakeD, fill: p.fill }));
+          const layers = el("g", { "clip-path": `url(#${cid})` });
+          layers.appendChild(el("path", { d: "M-16,-1 Q-9,2.5 -4,-0.5 Q1,3 6,-0.5 Q11,2.5 16,-1 L16,12 L-16,12 Z", fill: p.gold, opacity: "0.55" }));
+          root.appendChild(layers);
+          root.appendChild(el("path", { d: cakeD, fill: "none", stroke: p.stroke, "stroke-width": "1.85" }));
+
+          const berry = el("g");
+          berry.appendChild(el("path", { d: "M0,-17.5 C3.8,-17 5.2,-12 3.2,-9.5 C1.5,-8.2 -1.5,-8.2 -3.2,-9.5 C-5.2,-12 -3.8,-17 0,-17.5 Z", fill: p.berry, stroke: p.stroke, "stroke-width": "1.7" }));
+          berry.appendChild(el("path", { d: "M-2.2,-16.8 Q0,-15.2 2.2,-16.8", fill: "none", stroke: p.stroke, "stroke-width": "1.4" }));
+          root.appendChild(berry);
+
+          root.appendChild(el("circle", { cx: -7.2, cy: 3.4, r: 2.9, fill: p.blush, opacity: "0.78" }));
+          root.appendChild(el("circle", { cx: 7.2, cy: 3.4, r: 2.9, fill: p.blush, opacity: "0.78" }));
+          const eyes = makeMochiEyes(p.stroke, 5.2, 2.2, 1.4, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const br = Math.sin((t * TWO_PI) / 3.2);
+              let sx = 1 + br * 0.025, sy = 1 - br * 0.028, bRot = Math.sin((t * TWO_PI) / 2.8) * 6, bY = 0, mode = "dots";
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                const d = Math.exp(-u * 4) * Math.sin(u * Math.PI * 3);
+                sx += d * 0.11; sy -= d * 0.10;
+                bY = -Math.sin(u * Math.PI) * 4.5;
+                bRot = Math.sin(u * TWO_PI * 2) * 14;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 9.5) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -9.5)`);
+              berry.setAttribute("transform", `translate(0 ${bY.toFixed(2)}) rotate(${bRot.toFixed(1)} 0 -9.5)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-pudding-live",
+        cat: "sweets",
+        num: "#09",
+        name: "软弹焦糖小布丁",
+        desc: "大福梯形小布丁 + clipPath 焦糖淋面，每隔几秒软软原地 Q 弹；戳一下连弹三下 + > <！",
+        sampleText: "duang duang～软乎乎的焦糖布丁 🍮",
+        align: "left",
+        build(p) {
+          const cid = `mp-${uid++}`;
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const pudD = "M-13.5,8 C-14.5,5 -11.8,-6 -8.8,-8.5 C-5.5,-10.2 5.5,-10.2 8.8,-8.5 C11.8,-6 14.5,5 13.5,8 C10.5,10 -10.5,10 -13.5,8 Z";
+          const defs = el("defs");
+          const cp = el("clipPath", { id: cid }); cp.appendChild(el("path", { d: pudD }));
+          defs.appendChild(cp); svg.appendChild(defs);
+          root.appendChild(el("path", { d: pudD, fill: p.gold, opacity: "0.72" }));
+          const top = el("g", { "clip-path": `url(#${cid})` });
+          top.appendChild(el("path", { d: "M-14,-12 L14,-12 L14,-3.5 Q9,-1 5,-3.8 Q0,-0.8 -5,-3.8 Q-9,-1 -14,-3.5 Z", fill: p.caramel }));
+          root.appendChild(top);
+          root.appendChild(el("path", { d: pudD, fill: "none", stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("circle", { cx: -7.2, cy: 3.6, r: 2.9, fill: p.blush, opacity: "0.78" }));
+          root.appendChild(el("circle", { cx: 7.2, cy: 3.6, r: 2.9, fill: p.blush, opacity: "0.78" }));
+          const eyes = makeMochiEyes(p.stroke, 5.2, 2.4, 1.4, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const pIdle = frac(t / 3.4);
+              const idleJ = pIdle < 0.38 ? Math.exp(-(pIdle / 0.38) * 3.5) * Math.sin((pIdle / 0.38) * Math.PI * 3) : 0;
+              let sx = 1 + idleJ * 0.075, sy = 1 - idleJ * 0.08, skew = idleJ * 3.5, mode = "dots";
+              if (tapAge !== null && tapAge < 0.82) {
+                const u = tapAge / 0.82;
+                const j = Math.exp(-u * 3.2) * Math.sin(u * Math.PI * 5);
+                sx = 1 + j * 0.16; sy = 1 - j * 0.15; skew = j * 6;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 9.5) skewX(${skew.toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -9.5)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-toast-live",
+        cat: "sweets",
+        num: "#10",
+        name: "暖呼呼烤吐司团",
+        desc: "圆角小吐司大福 + 顶上一块融化黄油微微轻晃与小热气；戳一下软软弹跳 + > <。",
+        sampleText: "刚烤好的暖呼呼小吐司出炉啦 🍞",
+        align: "right",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const steam = el("path", { d: "M0,-13 Q-2.5,-15.5 0.5,-18.5", fill: "none", stroke: p.stroke, "stroke-width": "1.35" });
+          const toastD = "M-12,8.5 C-13.5,7 -13,-1 -12.5,-4 C-14.5,-7.5 -11.5,-11.5 -6,-10.5 C-2,-11.2 2,-11.2 6,-10.5 C11.5,-11.5 14.5,-7.5 12.5,-4 C13,-1 13.5,7 12,8.5 C9,10 -9,10 -12,8.5 Z";
+          root.appendChild(el("path", { d: toastD, fill: p.tea, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("path", { d: "M-9.5,6.8 C-10.5,5.5 -10.2,-2 -9.8,-4.5 C-11,-6.8 -8.8,-8.8 -5,-8.2 C-1.5,-8.6 1.5,-8.6 5,-8.2 C8.8,-8.8 11,-6.8 9.8,-4.5 C10.2,-2 10.5,5.5 9.5,6.8 C7,7.8 -7,7.8 -9.5,6.8 Z", fill: p.fill }));
+          const butter = el("rect", { x: -3.2, y: -7.2, width: 6.4, height: 5.2, rx: 1.8, fill: p.gold, stroke: p.stroke, "stroke-width": "1.4" });
+          root.appendChild(butter);
+          root.appendChild(el("circle", { cx: -6.8, cy: 3.2, r: 2.7, fill: p.blush, opacity: "0.78" }));
+          root.appendChild(el("circle", { cx: 6.8, cy: 3.2, r: 2.7, fill: p.blush, opacity: "0.78" }));
+          const eyes = makeMochiEyes(p.stroke, 4.9, 1.8, 1.38, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(steam); svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const s = frac(t / 2.4);
+              steam.setAttribute("transform", `translate(0 ${(-s * 4.5).toFixed(1)})`);
+              steam.setAttribute("opacity", (Math.sin(s * Math.PI) * 0.58).toFixed(2));
+              const br = Math.sin((t * TWO_PI) / 3.3);
+              let sx = 1 + br * 0.022, sy = 1 - br * 0.024, ty = 0, bRot = Math.sin((t * TWO_PI) / 3.0) * 5, mode = "dots";
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                ty = -Math.sin(u * Math.PI) * 4.2;
+                bRot = Math.sin(u * Math.PI * 2) * 16;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 ${(9.5 + ty).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -9.5)`);
+              butter.setAttribute("transform", `rotate(${bRot.toFixed(1)} 0 -4.6)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+
+      // ==================== 3. 星月天气 (4) ====================
+      {
+        id: "mochi-moon-charm-live",
+        cat: "sky",
+        num: "#11",
+        name: "单摆软糯星月挂坠",
+        desc: "同款温柔细线 + 胖胖奶黄弯月 + 垂吊小星二次滞后摆动；戳一下叮当多荡两下。",
+        sampleText: "晚风轻轻吹过，小月亮挂坠在摇晃 🌙",
+        align: "right",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const pendulum = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          pendulum.appendChild(el("circle", { cx: 0, cy: -15, r: 2.0, fill: "none", stroke: p.stroke, "stroke-width": "1.6" }));
+          pendulum.appendChild(el("line", { x1: 0, y1: -13, x2: 0, y2: -9, stroke: p.stroke, "stroke-width": "1.6" }));
+          pendulum.appendChild(el("path", { d: "M3,-10 C-6.5,-9.5 -11,-2 -9,6 C-7,13 1,15.5 7,12 C0.5,11.5 -3.5,6.5 -2.5,0 C-1.8,-4.8 0.2,-8 3,-10 Z", fill: p.gold, stroke: p.stroke, "stroke-width": "1.85" }));
+          const subStar = el("g");
+          subStar.appendChild(el("line", { x1: 4.5, y1: -1.5, x2: 9.5, y2: 3.5, stroke: p.stroke, "stroke-width": "1.35" }));
+          subStar.appendChild(el("path", { d: "M9.5,-1 L11,3 L15,4.5 L11,6 L9.5,10 L8,6 L4,4.5 L8,3 Z", fill: p.accent, stroke: p.stroke, "stroke-width": "1.45" }));
+          pendulum.appendChild(subStar);
+          const dot = el("circle", { cx: -12, cy: -6, r: 1.9, fill: p.gold });
+          svg.appendChild(pendulum); svg.appendChild(dot);
+          return {
+            svg,
+            animate(t, tapAge) {
+              let swing = Math.sin((t * TWO_PI) / 3.4) * 7.0;
+              let sub = Math.sin(((t - 0.25) * TWO_PI) / 3.4) * 9.5;
+              if (tapAge !== null && tapAge < 1.1) {
+                const u = tapAge / 1.1;
+                swing += Math.exp(-u * 2.8) * Math.sin(u * TWO_PI * 2.2) * 20;
+                sub += Math.exp(-u * 2.4) * Math.sin((u - 0.06) * TWO_PI * 2.2) * 24;
+              }
+              pendulum.setAttribute("transform", `rotate(${swing.toFixed(2)} 0 -15)`);
+              subStar.setAttribute("transform", `rotate(${sub.toFixed(2)} 4.5 -1.5)`);
+              dot.setAttribute("opacity", (0.35 + 0.65 * (0.5 + 0.5 * Math.sin((t * TWO_PI) / 2.2))).toFixed(2));
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-sleepy-ghost-live",
+        cat: "sky",
+        num: "#12",
+        name: "飘飘打盹小幽灵团",
+        desc: "一笔画扁圆软绵小幽灵，平时轻盈浮沉冒小 z；戳一下害羞睁大豆豆眼轻轻一抖。",
+        sampleText: "呼呼…偷偷在角落里飘一会儿 ☁️",
+        align: "right",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          root.appendChild(el("path", { d: "M-13,8 C-15,0 -13,-11 0,-11 C13,-11 15,0 13,8 Q9.5,10.5 6.5,7.8 Q3.2,10.5 0,7.8 Q-3.2,10.5 -6.5,7.8 Q-9.5,10.5 -13,8 Z", fill: p.fill, stroke: p.stroke, "stroke-width": "1.85" }));
+          const bL = el("circle", { cx: -7.5, cy: 2.2, r: 3.3, fill: p.blush, opacity: "0.75" });
+          const bR = el("circle", { cx: 7.5, cy: 2.2, r: 3.3, fill: p.blush, opacity: "0.75" });
+          root.appendChild(bL); root.appendChild(bR);
+          const sleepy = el("g", { fill: "none", stroke: p.stroke, "stroke-width": "1.55", "stroke-linecap": "round" });
+          sleepy.appendChild(el("path", { d: "M-7.2,0.8 Q-5.5,2.4 -3.8,0.8" }));
+          sleepy.appendChild(el("path", { d: "M3.8,0.8 Q5.5,2.4 7.2,0.8" }));
+          root.appendChild(sleepy);
+          const awake = el("g", { opacity: "0" });
+          awake.appendChild(el("circle", { cx: -5.5, cy: 1.0, r: 1.55, fill: p.stroke }));
+          awake.appendChild(el("circle", { cx: 5.5, cy: 1.0, r: 1.55, fill: p.stroke }));
+          root.appendChild(awake);
+          const zMark = el("text", { x: 11.5, y: -9, "font-size": "8.5", "font-weight": "700", fill: p.stroke, opacity: "0.65" });
+          zMark.textContent = "z";
+          svg.appendChild(root); svg.appendChild(zMark);
+          return {
+            svg,
+            animate(t, tapAge) {
+              let ty = Math.sin((t * TWO_PI) / 2.8) * 2.4, tx = 0, rot = Math.cos((t * TWO_PI) / 2.8) * 2.5, isAwake = false;
+              if (tapAge !== null && tapAge < 0.85) {
+                const u = tapAge / 0.85;
+                tx = Math.sin(u * Math.PI * 6) * (1 - u) * 2.2;
+                ty -= Math.sin(u * Math.PI) * 2.8;
+                isAwake = u < 0.88;
+              }
+              root.setAttribute("transform", `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) rotate(${rot.toFixed(2)} 0 0)`);
+              sleepy.setAttribute("opacity", isAwake ? "0" : "1");
+              awake.setAttribute("opacity", isAwake ? "1" : "0");
+              bL.setAttribute("opacity", isAwake ? "0.96" : "0.75");
+              bR.setAttribute("opacity", isAwake ? "0.96" : "0.75");
+              const zp = frac(t / 2.6);
+              zMark.setAttribute("transform", `translate(${(zp * 3.5).toFixed(1)} ${(-zp * 7).toFixed(1)})`);
+              zMark.setAttribute("opacity", isAwake ? "0" : (Math.sin(zp * Math.PI) * 0.68).toFixed(2));
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-cloud-live",
+        cat: "sky",
+        num: "#13",
+        name: "摇曳软云朵团",
+        desc: "蓬蓬一笔画软云大福，下方垂着两颗小水滴轻轻摇晃；戳一下云朵 Q 弹 + 水滴轻落 + > <。",
+        sampleText: "今天天气好好，送你一朵软云朵 ☁️",
+        align: "left",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 46" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const drops = el("g");
+          drops.appendChild(el("path", { d: "M-5,10 Q-7,13.5 -5,14.5 Q-3,13.5 -5,10 Z", fill: p.whaleTint, stroke: p.stroke, "stroke-width": "1.3" }));
+          drops.appendChild(el("path", { d: "M5,11 Q3,14.5 5,15.5 Q7,14.5 5,11 Z", fill: p.whaleTint, stroke: p.stroke, "stroke-width": "1.3" }));
+          svg.appendChild(drops);
+          root.appendChild(el("path", { d: "M-12,7 C-16.5,6.5 -18,1 -14,-2.2 C-14.2,-7.5 -8.5,-10.5 -4,-8.2 C-1,-12 6,-11.5 8,-7.5 C13.5,-8.2 17,-3.5 14.8,1.5 C16.5,4.8 14,7.5 10.5,7.5 C6,8.5 -7,8.5 -12,7 Z", fill: p.fill, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("circle", { cx: -7.5, cy: 2.2, r: 3.0, fill: p.blush, opacity: "0.75" }));
+          root.appendChild(el("circle", { cx: 7.5, cy: 2.2, r: 3.0, fill: p.blush, opacity: "0.75" }));
+          const eyes = makeMochiEyes(p.stroke, 5.4, 1.0, 1.4, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              let ty = Math.sin((t * TWO_PI) / 3.0) * 1.8, sx = 1, sy = 1, dropY = Math.sin((t * TWO_PI) / 2.2) * 1.8, mode = "dots";
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                const d = Math.exp(-u * 4) * Math.sin(u * Math.PI * 3);
+                sx += d * 0.10; sy -= d * 0.09;
+                dropY = u * 5.0;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 ${ty.toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)})`);
+              drops.setAttribute("transform", `translate(0 ${dropY.toFixed(2)})`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-flower-live",
+        cat: "sky",
+        num: "#14",
+        name: "微摇小太阳花团",
+        desc: "圆润麻薯小雏菊，花瓣轻轻慢悠悠微摇，花心是豆豆眼大腮红；戳一下开心地转个小圈！",
+        sampleText: "愿你今天像小太阳花一样开心 🌼",
+        align: "left",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const petals = el("g");
+          for (let i = 0; i < 8; i++) {
+            const ang = i * 45;
+            petals.appendChild(el("ellipse", {
+              cx: 0, cy: -10.5, rx: 4.1, ry: 5.5,
+              fill: p.fill, stroke: p.stroke, "stroke-width": "1.75",
+              transform: `rotate(${ang})`,
+            }));
+          }
+          root.appendChild(petals);
+          root.appendChild(el("circle", { cx: 0, cy: 0, r: 9.2, fill: p.gold, stroke: p.stroke, "stroke-width": "1.8" }));
+          root.appendChild(el("circle", { cx: -5.2, cy: 1.6, r: 2.3, fill: p.blush, opacity: "0.8" }));
+          root.appendChild(el("circle", { cx: 5.2, cy: 1.6, r: 2.3, fill: p.blush, opacity: "0.8" }));
+          const eyes = makeMochiEyes(p.stroke, 3.8, 0.5, 1.28, 1.4);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              let pRot = Math.sin((t * TWO_PI) / 4.2) * 10, s = 1, mode = "dots";
+              if (tapAge !== null && tapAge < 0.85) {
+                const u = tapAge / 0.85;
+                pRot += (1 - Math.pow(1 - u, 3)) * 180;
+                s = 1 + Math.sin(u * Math.PI) * 0.12;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              petals.setAttribute("transform", `rotate(${pRot.toFixed(1)})`);
+              root.setAttribute("transform", `scale(${s.toFixed(3)})`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+
+      // ==================== 4. 治愈小物 (4) ====================
+      {
+        id: "mochi-note-live",
+        cat: "daily",
+        num: "#15",
+        name: "跳动麻薯小音符",
+        desc: "圆润双八分小音符，随柔和节拍轻轻律动；戳一下欢快跳拍并冒出迷你小音符 ♪。",
+        sampleText: "耳机里刚好放到超喜欢的那首歌 🎵",
+        align: "right",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          root.appendChild(el("path", { d: "M-5,6 V-11 L10,-14 V3", fill: "none", stroke: p.stroke, "stroke-width": "2.1" }));
+          root.appendChild(el("path", { d: "M-5,-7 L10,-10", fill: "none", stroke: p.stroke, "stroke-width": "2.1" }));
+          root.appendChild(el("ellipse", { cx: -8.8, cy: 6.5, rx: 4.8, ry: 3.8, fill: p.accent, stroke: p.stroke, "stroke-width": "1.8", transform: "rotate(-15 -8.8 6.5)" }));
+          root.appendChild(el("ellipse", { cx: 6.2, cy: 3.5, rx: 4.8, ry: 3.8, fill: p.gold, stroke: p.stroke, "stroke-width": "1.8", transform: "rotate(-15 6.2 3.5)" }));
+          const mini = el("text", { x: -16, y: -6, "font-size": "9.5", "font-weight": "700", fill: p.stroke, opacity: "0" });
+          mini.textContent = "♪";
+          svg.appendChild(root); svg.appendChild(mini);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const beat = Math.abs(Math.sin((t * TWO_PI) / 1.8));
+              let ty = -beat * 2.2, rot = Math.sin((t * TWO_PI) / 1.8) * 5.5, s = 1;
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                ty -= Math.sin(u * Math.PI) * 5.0;
+                rot = Math.sin(u * TWO_PI * 2) * 14;
+                s = 1 + Math.sin(u * Math.PI) * 0.14;
+                mini.setAttribute("opacity", Math.sin(u * Math.PI).toFixed(2));
+                mini.setAttribute("transform", `translate(${(-u * 4).toFixed(1)} ${(-u * 7).toFixed(1)})`);
+              } else mini.setAttribute("opacity", "0");
+              root.setAttribute("transform", `translate(0 ${ty.toFixed(2)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})`);
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-windchime-live",
+        cat: "daily",
+        num: "#16",
+        name: "微风樱花小风铃",
+        desc: "圆润玻璃小风铃 + 下方纸签随微风二次滞后摇曳；戳一下风铃叮当摇晃、纸签飘扬！",
+        sampleText: "风一吹，小风铃就叮铃铃响起来 🎐",
+        align: "right",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 48" });
+          const bell = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          bell.appendChild(el("line", { x1: 0, y1: -18, x2: 0, y2: -13, stroke: p.stroke, "stroke-width": "1.6" }));
+          bell.appendChild(el("path", { d: "M-10,-2 C-10,-11 -5,-13.5 0,-13.5 C5,-13.5 10,-11 10,-2 C10,1 -10,1 -10,-2 Z", fill: p.whaleTint, "fill-opacity": "0.75", stroke: p.stroke, "stroke-width": "1.8" }));
+          bell.appendChild(el("path", { d: "M-5.5,-9.5 Q-3,-11.2 -1,-9.8", fill: "none", stroke: "#FFFFFF", "stroke-width": "1.6" }));
+          bell.appendChild(el("circle", { cx: 0, cy: 1.5, r: 2.0, fill: p.gold, stroke: p.stroke, "stroke-width": "1.4" }));
+          const tag = el("g");
+          tag.appendChild(el("line", { x1: 0, y1: 3.5, x2: 0, y2: 7, stroke: p.stroke, "stroke-width": "1.3" }));
+          tag.appendChild(el("rect", { x: -3.2, y: 7, width: 6.4, height: 11.5, rx: 1.8, fill: p.blush, stroke: p.stroke, "stroke-width": "1.5" }));
+          bell.appendChild(tag);
+          svg.appendChild(bell);
+          return {
+            svg,
+            animate(t, tapAge) {
+              let bSwing = Math.sin((t * TWO_PI) / 3.4) * 5.5;
+              let tSwing = Math.sin(((t - 0.3) * TWO_PI) / 3.4) * 11;
+              if (tapAge !== null && tapAge < 1.15) {
+                const u = tapAge / 1.15;
+                bSwing += Math.exp(-u * 2.5) * Math.sin(u * TWO_PI * 2.5) * 18;
+                tSwing += Math.exp(-u * 2.2) * Math.sin((u - 0.08) * TWO_PI * 2.5) * 28;
+              }
+              bell.setAttribute("transform", `rotate(${bSwing.toFixed(2)} 0 -18)`);
+              tag.setAttribute("transform", `rotate(${tSwing.toFixed(2)} 0 3.5)`);
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-letter-live",
+        cat: "daily",
+        num: "#17",
+        name: "胖翅膀飞翔小情书",
+        desc: "圆角麻薯小信封配一对胖胖圆润小翅膀，平时轻轻扑扇着浮飞；戳一下翅膀欢快扑扇 + 冒小爱心！",
+        sampleText: "扑棱扑棱！胖翅膀小情书飞到你身边 💌",
+        align: "left",
+        build(p) {
+          const svg = el("svg", { viewBox: "-26 -22 52 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+
+          // Chubby mochi left & right wings
+          const wingL = el("path", {
+            d: "M-12.5,-1 C-17.5,-6.5 -23.5,-4.2 -22.5,0.2 C-24.2,3.4 -19.8,6.8 -15.5,5.2 C-13.5,6.5 -11.8,4.2 -12,1.5 Z",
+            fill: p.fill, stroke: p.stroke, "stroke-width": "1.8",
+          });
+          const wingR = el("path", {
+            d: "M12.5,-1 C17.5,-6.5 23.5,-4.2 22.5,0.2 C24.2,3.4 19.8,6.8 15.5,5.2 C13.5,6.5 11.8,4.2 12,1.5 Z",
+            fill: p.fill, stroke: p.stroke, "stroke-width": "1.8",
+          });
+          root.appendChild(wingL);
+          root.appendChild(wingR);
+
+          root.appendChild(el("rect", { x: -13, y: -7.5, width: 26, height: 17, rx: 4.8, fill: p.fill, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("path", { d: "M-11.5,-6 L0,2.4 L11.5,-6", fill: "none", stroke: p.stroke, "stroke-width": "1.65" }));
+          root.appendChild(el("path", { d: "M0,1.2 C0,-0.6 -2.8,-1.5 -3.2,0.5 C-3.6,2.3 0,4.5 0,4.5 C0,4.5 3.6,2.3 3.2,0.5 C2.8,-1.5 0,-0.6 0,1.2 Z", fill: p.berry }));
+
+          const popHeart = el("path", { d: "M0,-12 C0,-13.8 -2.6,-14.8 -3,-13 C-3.4,-11.2 0,-9 0,-9 C0,-9 3.4,-11.2 3,-13 C2.6,-14.8 0,-13.8 0,-12 Z", fill: p.berry, opacity: "0" });
+          svg.appendChild(root); svg.appendChild(popHeart);
+          return {
+            svg,
+            animate(t, tapAge) {
+              let ty = Math.sin((t * TWO_PI) / 2.6) * 2.4, rot = Math.cos((t * TWO_PI) / 2.6) * 2.8, sx = 1, sy = 1;
+              let flap = Math.sin((t * TWO_PI) / 1.3) * 12;
+              if (tapAge !== null && tapAge < 0.78) {
+                const u = tapAge / 0.78;
+                const d = Math.exp(-u * 4) * Math.sin(u * Math.PI * 3);
+                sx += d * 0.10; sy -= d * 0.09; ty -= Math.sin(u * Math.PI) * 4.2;
+                flap = Math.sin(u * TWO_PI * 4) * 26;
+                popHeart.setAttribute("opacity", Math.sin(u * Math.PI).toFixed(2));
+                popHeart.setAttribute("transform", `translate(0 ${(-u * 8).toFixed(1)})`);
+              } else popHeart.setAttribute("opacity", "0");
+              root.setAttribute("transform", `translate(0 ${ty.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)})`);
+              wingL.setAttribute("transform", `rotate(${(-flap).toFixed(1)} -12.5 1)`);
+              wingR.setAttribute("transform", `rotate(${flap.toFixed(1)} 12.5 1)`);
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-star-live",
+        cat: "daily",
+        num: "#18",
+        name: "奶黄圆嘟嘟胖星星",
+        desc: "更浅柔的奶油鹅黄 + 超圆嘟嘟饱满星角大福，低位豆豆眼与大腮红；戳一下闪亮 Q 弹变 > <！",
+        sampleText: "对着浅奶黄圆嘟嘟胖星星许个愿吧 ⭐",
+        align: "right",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          // Extra chubby, ultra-rounded plush star cushion silhouette
+          root.appendChild(el("path", {
+            d: "M0,-13.2 C3.4,-13.2 4.8,-7.6 6.8,-6.6 C8.8,-5.6 14.5,-6.2 15.2,-3.0 C15.9,0.2 11.2,3.4 10.6,5.6 C10.0,7.8 11.8,12.6 8.8,14.0 C5.8,15.4 2.4,11.6 0,11.6 C-2.4,11.6 -5.8,15.4 -8.8,14.0 C-11.8,12.6 -10.0,7.8 -10.6,5.6 C-11.2,3.4 -15.9,0.2 -15.2,-3.0 C-14.5,-6.2 -8.8,-5.6 -6.8,-6.6 C-4.8,-7.6 -3.4,-13.2 0,-13.2 Z",
+            fill: p.softYellow, stroke: p.stroke, "stroke-width": "1.85",
+          }));
+          root.appendChild(el("circle", { cx: -6.0, cy: 2.5, r: 2.9, fill: p.blush, opacity: "0.78" }));
+          root.appendChild(el("circle", { cx: 6.0, cy: 2.5, r: 2.9, fill: p.blush, opacity: "0.78" }));
+          const eyes = makeMochiEyes(p.stroke, 4.4, 1.3, 1.38, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          const sp1 = el("circle", { cx: -14.5, cy: -11, r: 1.7, fill: p.accent });
+          const sp2 = el("circle", { cx: 15, cy: -10, r: 1.5, fill: p.softYellow, stroke: p.stroke, "stroke-width": "0.9" });
+          svg.appendChild(sp1); svg.appendChild(sp2); svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              let ty = Math.sin((t * TWO_PI) / 2.8) * 1.8, rot = Math.sin((t * TWO_PI) / 3.8) * 4.0, s = 1, mode = "dots";
+              if (tapAge !== null && tapAge < 0.75) {
+                const u = tapAge / 0.75;
+                ty -= Math.sin(u * Math.PI) * 4.5;
+                s = 1 + Math.sin(u * Math.PI) * 0.15;
+                rot = Math.sin(u * TWO_PI * 2) * 10;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 ${ty.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${s.toFixed(3)})`);
+              sp1.setAttribute("opacity", (0.3 + 0.7 * (0.5 + 0.5 * Math.sin((t * TWO_PI) / 1.9))).toFixed(2));
+              sp2.setAttribute("opacity", (0.3 + 0.7 * (0.5 + 0.5 * Math.sin(((t + 0.9) * TWO_PI) / 1.9))).toFixed(2));
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+
+      // ==================== 5. 游乐园梦幻 (4) ====================
+      {
+        id: "mochi-balloon-live",
+        cat: "park",
+        num: "#19",
+        name: "飘飘蝴蝶结气球团",
+        desc: "圆滚滚粉嫩大气球大福 + 下方波浪细绳轻飘；戳一下开心向上浮一截 + > <！",
+        sampleText: "牵着软萌小气球去游乐园玩吧 🎈",
+        align: "left",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 48" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const stringG = el("g");
+          stringG.appendChild(el("path", { d: "M0,9.5 Q-2.5,14 0.5,17.5 Q3,20.5 0,23", fill: "none", stroke: p.stroke, "stroke-width": "1.4" }));
+          root.appendChild(stringG);
+          root.appendChild(el("path", { d: "M-2.2,8.5 L2.2,8.5 L0,11 Z", fill: p.accent, stroke: p.stroke, "stroke-width": "1.4" }));
+          root.appendChild(el("path", { d: "M0,-12.5 C9,-12.5 13.5,-6 12.5,1 C11.5,7 5.5,9.2 0,9.2 C-5.5,9.2 -11.5,7 -12.5,1 C-13.5,-6 -9,-12.5 0,-12.5 Z", fill: p.blush, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("ellipse", { cx: -6.5, cy: -6.5, rx: 2.2, ry: 3.6, fill: "#FFFFFF", opacity: "0.7", transform: "rotate(22 -6.5 -6.5)" }));
+          root.appendChild(el("circle", { cx: -6.4, cy: 2.4, r: 2.6, fill: p.berry, opacity: "0.42" }));
+          root.appendChild(el("circle", { cx: 6.4, cy: 2.4, r: 2.6, fill: p.berry, opacity: "0.42" }));
+          const eyes = makeMochiEyes(p.stroke, 4.6, 1.0, 1.38, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              let ty = Math.sin((t * TWO_PI) / 2.8) * 2.4, rot = Math.sin((t * TWO_PI) / 3.6) * 4.2, mode = "dots";
+              if (tapAge !== null && tapAge < 0.78) {
+                const u = tapAge / 0.78;
+                ty -= Math.sin(u * Math.PI) * 6.5;
+                rot = Math.sin(u * TWO_PI * 2) * 10;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 ${ty.toFixed(2)}) rotate(${rot.toFixed(2)} 0 10)`);
+              stringG.setAttribute("transform", `rotate(${(-rot * 0.6).toFixed(1)} 0 9.5)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-lollipop-live",
+        cat: "park",
+        num: "#20",
+        name: "慢转彩虹棒棒糖团",
+        desc: "圆嘟嘟糖果大福 + 双色旋涡糖面缓慢轻转；戳一下欢快多转一圈并切 > <！",
+        sampleText: "甜甜的彩虹棒棒糖转呀转 🍭",
+        align: "right",
+        build(p) {
+          const cid = `ml-${uid++}`;
+          const svg = el("svg", { viewBox: "-24 -22 48 48" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const defs = el("defs");
+          const cp = el("clipPath", { id: cid }); cp.appendChild(el("circle", { cx: 0, cy: -2, r: 12 }));
+          defs.appendChild(cp); svg.appendChild(defs);
+          root.appendChild(el("line", { x1: 0, y1: 10, x2: 0, y2: 21, stroke: p.stroke, "stroke-width": "2.2" }));
+          const candy = el("g");
+          candy.appendChild(el("circle", { cx: 0, cy: -2, r: 12, fill: p.fill }));
+          const swirlWrap = el("g", { "clip-path": `url(#${cid})` });
+          const swirl = el("g");
+          swirl.appendChild(el("path", { d: "M0,-2 L0,-16 A14,14 0 0,1 14,-2 Z", fill: p.blush, opacity: "0.7" }));
+          swirl.appendChild(el("path", { d: "M0,-2 L14,-2 A14,14 0 0,1 0,12 Z", fill: p.softYellow, opacity: "0.85" }));
+          swirl.appendChild(el("path", { d: "M0,-2 L0,12 A14,14 0 0,1 -14,-2 Z", fill: p.whaleTint, opacity: "0.65" }));
+          swirl.appendChild(el("path", { d: "M0,-2 L-14,-2 A14,14 0 0,1 0,-16 Z", fill: p.lavender, opacity: "0.65" }));
+          swirlWrap.appendChild(swirl);
+          candy.appendChild(swirlWrap);
+          candy.appendChild(el("circle", { cx: 0, cy: -2, r: 12, fill: "none", stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(candy);
+          root.appendChild(el("circle", { cx: -5.8, cy: 0.4, r: 2.5, fill: p.blush, opacity: "0.85" }));
+          root.appendChild(el("circle", { cx: 5.8, cy: 0.4, r: 2.5, fill: p.blush, opacity: "0.85" }));
+          const eyes = makeMochiEyes(p.stroke, 4.4, -1.0, 1.35, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              let spin = (t * 28) % 360, s = 1, mode = "dots";
+              if (tapAge !== null && tapAge < 0.8) {
+                const u = tapAge / 0.8;
+                spin += (1 - Math.pow(1 - u, 3)) * 270;
+                s = 1 + Math.sin(u * Math.PI) * 0.12;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              swirl.setAttribute("transform", `rotate(${spin.toFixed(1)} 0 -2)`);
+              root.setAttribute("transform", `scale(${s.toFixed(3)})`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-unicorn-live",
+        cat: "park",
+        num: "#21",
+        name: "闪角大福独角兽团",
+        desc: "一笔画奶白小独角兽大福，头顶浅奶黄小独角配淡紫小鬃毛；戳一下独角闪星 + > <！",
+        sampleText: "独角兽大福送你一点梦幻好运 ✨",
+        align: "left",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -24 48 46" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          // Horn
+          root.appendChild(el("path", { d: "M-2.8,-9.2 L0,-18.5 L2.8,-9.2 Z", fill: p.softYellow, stroke: p.stroke, "stroke-width": "1.65" }));
+          // Cute pastel mane curl
+          root.appendChild(el("path", { d: "M-4.5,-9.5 C-1.5,-12.5 5,-11.5 6,-7.5 C3,-6.5 -1.5,-7 -4.5,-9.5 Z", fill: p.lavender, stroke: p.stroke, "stroke-width": "1.5" }));
+          // Mochi outline with ears
+          const uniD = "M-13.5,7 C-16,3.2 -15,-3 -12,-7 L-11,-12.5 C-9,-13.5 -6,-11 -5,-9 C-1.5,-9.8 1.5,-9.8 5,-9 C6,-11 9,-13.5 11,-12.5 L12,-7 C15,-3 16,3.2 13.5,7 C10.5,9.2 -10.5,9.2 -13.5,7 Z";
+          root.appendChild(el("path", { d: uniD, fill: p.fill, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("circle", { cx: -7.5, cy: 2.2, r: 3.2, fill: p.blush, opacity: "0.75" }));
+          root.appendChild(el("circle", { cx: 7.5, cy: 2.2, r: 3.2, fill: p.blush, opacity: "0.75" }));
+          const eyes = makeMochiEyes(p.stroke, 5.6, 1.2, 1.45, 1.5);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkLeft); root.appendChild(eyes.winkBoth);
+          const spark = el("path", { d: "M0,-21 L1.2,-18.5 L3.7,-17.3 L1.2,-16.1 L0,-13.6 L-1.2,-16.1 L-3.7,-17.3 L-1.2,-18.5 Z", fill: p.softYellow, stroke: p.stroke, "stroke-width": "1.0", opacity: "0" });
+          svg.appendChild(root); svg.appendChild(spark);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const br = Math.sin((t * TWO_PI) / 3.2);
+              let sx = 1 + br * 0.028, sy = 1 - br * 0.03, ty = 0, mode = frac(t / 4.4) > 0.7 ? "winkLeft" : "dots";
+              if (tapAge !== null && tapAge < 0.76) {
+                const u = tapAge / 0.76;
+                ty = -Math.sin(u * Math.PI) * 4.2;
+                mode = u < 0.85 ? "winkBoth" : mode;
+                spark.setAttribute("opacity", Math.sin(u * Math.PI).toFixed(2));
+                spark.setAttribute("transform", `translate(0 ${(-u * 4).toFixed(1)})`);
+              } else spark.setAttribute("opacity", "0");
+              root.setAttribute("transform", `translate(0 ${(8.5 + ty).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -8.5)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkLeft.setAttribute("opacity", mode === "winkLeft" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-crown-live",
+        cat: "park",
+        num: "#22",
+        name: "珍珠奶糕小皇冠",
+        desc: "圆嘟嘟浅奶黄小皇冠，顶上三颗小珍珠轻闪；戳一下 Q 弹亮晶晶 + 冒小星点！",
+        sampleText: "今天也是被偏爱的小皇冠时刻 👑",
+        align: "right",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          root.appendChild(el("path", { d: "M-12,7.5 L-13.5,-5.5 Q-13.8,-8 -11,-6.5 L-5,-1.5 L-1.2,-10.5 Q0,-12.5 1.2,-10.5 L5,-1.5 L11,-6.5 Q13.8,-8 13.5,-5.5 L12,7.5 Q0,10 -12,7.5 Z", fill: p.softYellow, stroke: p.stroke, "stroke-width": "1.85" }));
+          const p1 = el("circle", { cx: -12.2, cy: -8.5, r: 2.0, fill: p.fill, stroke: p.stroke, "stroke-width": "1.4" });
+          const p2 = el("circle", { cx: 0, cy: -13.2, r: 2.3, fill: p.blush, stroke: p.stroke, "stroke-width": "1.4" });
+          const p3 = el("circle", { cx: 12.2, cy: -8.5, r: 2.0, fill: p.fill, stroke: p.stroke, "stroke-width": "1.4" });
+          root.appendChild(p1); root.appendChild(p2); root.appendChild(p3);
+          root.appendChild(el("circle", { cx: 0, cy: 2.2, r: 2.2, fill: p.berry, opacity: "0.75" }));
+          root.appendChild(el("circle", { cx: -6.5, cy: 3.0, r: 1.5, fill: p.whaleTint }));
+          root.appendChild(el("circle", { cx: 6.5, cy: 3.0, r: 1.5, fill: p.whaleTint }));
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const br = Math.sin((t * TWO_PI) / 3.0);
+              let ty = br * 1.4, rot = Math.sin((t * TWO_PI) / 4.2) * 3.0, s = 1;
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                ty -= Math.sin(u * Math.PI) * 4.5;
+                s = 1 + Math.sin(u * Math.PI) * 0.14;
+                rot = Math.sin(u * TWO_PI * 2) * 10;
+              }
+              root.setAttribute("transform", `translate(0 ${ty.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${s.toFixed(3)})`);
+              p2.setAttribute("opacity", (0.7 + 0.3 * Math.sin((t * TWO_PI) / 1.8)).toFixed(2));
+            },
+          };
+        },
+      },
+
+      // ==================== 6. 森系果蔬 (4) ====================
+      {
+        id: "mochi-mushroom-live",
+        cat: "forest",
+        num: "#23",
+        name: "波点软萌小蘑菇",
+        desc: "圆嘟嘟浅粉波点伞盖 + 胖胖白蘑菇柄大福，微微摇摆呼吸；戳一下 Q 弹小蹦 + > <！",
+        sampleText: "雨后在角落冒出一朵软软小蘑菇 🍄",
+        align: "left",
+        build(p) {
+          const cid = `mm-${uid++}`;
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const capD = "M-15,-1 C-16,-10 -8,-14.5 0,-14.5 C8,-14.5 16,-10 15,-1 C11,1.5 -11,1.5 -15,-1 Z";
+          const defs = el("defs");
+          const cp = el("clipPath", { id: cid }); cp.appendChild(el("path", { d: capD }));
+          defs.appendChild(cp); svg.appendChild(defs);
+          // Stem
+          root.appendChild(el("path", { d: "M-8.5,0 C-10,5 -9.5,9 -7,10.5 C-3,11.5 3,11.5 7,10.5 C9.5,9 10,5 8.5,0 Z", fill: p.fill, stroke: p.stroke, "stroke-width": "1.85" }));
+          // Cap with clipped dots
+          root.appendChild(el("path", { d: capD, fill: p.berry, opacity: "0.78" }));
+          const dots = el("g", { "clip-path": `url(#${cid})` });
+          dots.appendChild(el("circle", { cx: -7.5, cy: -6.5, r: 2.8, fill: p.fill }));
+          dots.appendChild(el("circle", { cx: 1.5, cy: -10.5, r: 3.1, fill: p.fill }));
+          dots.appendChild(el("circle", { cx: 9.2, cy: -5.5, r: 2.5, fill: p.fill }));
+          root.appendChild(dots);
+          root.appendChild(el("path", { d: capD, fill: "none", stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("circle", { cx: -5.5, cy: 5.8, r: 2.1, fill: p.blush, opacity: "0.85" }));
+          root.appendChild(el("circle", { cx: 5.5, cy: 5.8, r: 2.1, fill: p.blush, opacity: "0.85" }));
+          const eyes = makeMochiEyes(p.stroke, 3.8, 4.6, 1.28, 1.4);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const br = Math.sin((t * TWO_PI) / 3.1);
+              let sx = 1 + br * 0.03, sy = 1 - br * 0.032, rot = Math.sin((t * TWO_PI) / 4.0) * 3.0, ty = 0, mode = "dots";
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                const d = Math.exp(-u * 4) * Math.sin(u * Math.PI * 3);
+                sx += d * 0.14; sy -= d * 0.12; ty = -Math.sin(u * Math.PI) * 3.8;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 ${(11 + ty).toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -11)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-peach-live",
+        cat: "forest",
+        num: "#24",
+        name: "摇叶粉嫩小蜜桃",
+        desc: "圆润粉白渐变大福水蜜桃 + 头顶小绿叶轻轻晃动；戳一下叶子欢快一抖 + Q 弹 > <！",
+        sampleText: "软软甜甜的水蜜桃大福来啦 🍑",
+        align: "left",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const leaf = el("path", { d: "M1,-10.5 C4,-16 11,-16 11.5,-11.5 C12,-7.5 5,-7.5 1,-10.5 Z", fill: p.leaf, stroke: p.stroke, "stroke-width": "1.65" });
+          root.appendChild(leaf);
+          root.appendChild(el("path", { d: "M0,-10.2 C-6,-13.5 -14.5,-7.5 -14,1 C-13.5,8.5 -5,11 0,10.5 C5,11 13.5,8.5 14,1 C14.5,-7.5 6,-13.5 0,-10.2 Z", fill: p.blush, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("circle", { cx: -7.2, cy: 3.0, r: 3.0, fill: p.berry, opacity: "0.42" }));
+          root.appendChild(el("circle", { cx: 7.2, cy: 3.0, r: 3.0, fill: p.berry, opacity: "0.42" }));
+          const eyes = makeMochiEyes(p.stroke, 5.2, 1.8, 1.4, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const br = Math.sin((t * TWO_PI) / 3.2);
+              let sx = 1 + br * 0.028, sy = 1 - br * 0.03, lRot = Math.sin((t * TWO_PI) / 2.6) * 8, mode = "dots";
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                const d = Math.exp(-u * 4) * Math.sin(u * Math.PI * 3);
+                sx += d * 0.12; sy -= d * 0.11;
+                lRot = Math.sin(u * TWO_PI * 3) * 22;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 10.5) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -10.5)`);
+              leaf.setAttribute("transform", `rotate(${lRot.toFixed(1)} 1 -10.5)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-strawberry-live",
+        cat: "forest",
+        num: "#25",
+        name: "眨眼圆润小草莓",
+        desc: "胖嘟嘟小草莓大福 + 嫩绿小叶蒂，轻呼吸自然眨眼；戳一下 Q 弹变 > <！",
+        sampleText: "摘一颗刚成熟的软软小草莓 🍓",
+        align: "right",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -22 48 44" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          root.appendChild(el("path", { d: "M0,-10 C-9,-10.5 -14,-4 -12.5,3 C-11,9 -4.5,12 0,12 C4.5,12 11,9 12.5,3 C14,-4 9,-10.5 0,-10 Z", fill: p.berry, opacity: "0.78", stroke: p.stroke, "stroke-width": "1.85" }));
+          // Leaf crown
+          const crown = el("path", { d: "M-8,-9.5 Q-4,-13 0,-10.5 Q4,-13 8,-9.5 Q4,-6.5 0,-8 Q-4,-6.5 -8,-9.5 Z", fill: p.leaf, stroke: p.stroke, "stroke-width": "1.65" });
+          root.appendChild(crown);
+          root.appendChild(el("circle", { cx: -6.5, cy: 3.0, r: 2.7, fill: p.fill, opacity: "0.45" }));
+          root.appendChild(el("circle", { cx: 6.5, cy: 3.0, r: 2.7, fill: p.fill, opacity: "0.45" }));
+          root.appendChild(el("circle", { cx: -7.5, cy: -2.2, r: 0.9, fill: p.softYellow }));
+          root.appendChild(el("circle", { cx: 7.5, cy: -2.2, r: 0.9, fill: p.softYellow }));
+          root.appendChild(el("circle", { cx: 0, cy: 7.5, r: 0.9, fill: p.softYellow }));
+          const eyes = makeMochiEyes(p.stroke, 4.6, 1.8, 1.38, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const br = Math.sin((t * TWO_PI) / 3.0);
+              let sx = 1 + br * 0.028, sy = 1 - br * 0.03, rot = Math.sin((t * TWO_PI) / 4.2) * 2.8, mode = "dots";
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                const d = Math.exp(-u * 4) * Math.sin(u * Math.PI * 3);
+                sx += d * 0.12; sy -= d * 0.11; rot = Math.sin(u * TWO_PI * 2) * 10;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 11.5) rotate(${rot.toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -11.5)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+              eyes.dots.setAttribute("transform", `translate(0 1.8) scale(1 ${blinkScaleY((t + 0.9) / 3.7).toFixed(3)}) translate(0 -1.8)`);
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-sprout-live",
+        cat: "forest",
+        num: "#26",
+        name: "摇芽小盆栽大福",
+        desc: "迷你暖陶小花盆 + 两片圆润小嫩芽一左一右轻轻摇摆；戳一下嫩芽欢快抖动 + > <！",
+        sampleText: "长出两片嫩绿小芽，元气满满 🌱",
+        align: "right",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -24 48 46" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const sprout = el("g");
+          sprout.appendChild(el("path", { d: "M0,-4 V-12", fill: "none", stroke: p.stroke, "stroke-width": "1.75" }));
+          sprout.appendChild(el("path", { d: "M0,-11 C-3,-17 -10.5,-16.5 -9.5,-11.5 C-8.5,-7.5 -2,-8.5 0,-11 Z", fill: p.leaf, stroke: p.stroke, "stroke-width": "1.65" }));
+          sprout.appendChild(el("path", { d: "M0,-11 C3,-17 10.5,-16.5 9.5,-11.5 C8.5,-7.5 2,-8.5 0,-11 Z", fill: p.leaf, stroke: p.stroke, "stroke-width": "1.65" }));
+          root.appendChild(sprout);
+          // Round pot
+          root.appendChild(el("path", { d: "M-11,-3.5 H11 L9.2,9 C8.8,11.2 5.5,12 0,12 C-5.5,12 -8.8,11.2 -9.2,9 Z", fill: p.foxTint, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("rect", { x: -12.5, y: -6, width: 25, height: 4.5, rx: 2.2, fill: p.foxTint, stroke: p.stroke, "stroke-width": "1.8" }));
+          root.appendChild(el("circle", { cx: -5.8, cy: 5.0, r: 2.3, fill: p.blush, opacity: "0.8" }));
+          root.appendChild(el("circle", { cx: 5.8, cy: 5.0, r: 2.3, fill: p.blush, opacity: "0.8" }));
+          const eyes = makeMochiEyes(p.stroke, 4.1, 3.8, 1.3, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              let spRot = Math.sin((t * TWO_PI) / 2.6) * 8, sx = 1, sy = 1, mode = "dots";
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                const d = Math.exp(-u * 4) * Math.sin(u * Math.PI * 3);
+                sx += d * 0.10; sy -= d * 0.09;
+                spRot = Math.sin(u * TWO_PI * 3) * 20;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 12) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -12)`);
+              sprout.setAttribute("transform", `rotate(${spRot.toFixed(1)} 0 -5)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+            },
+          };
+        },
+      },
+
+      // ==================== 7. 魔法节日 (4) ====================
+      {
+        id: "mochi-wizard-hat-live",
+        cat: "magic",
+        num: "#27",
+        name: "摇星软软魔法帽",
+        desc: "弯尖淡紫小巫师帽大福，帽尖垂着一颗浅奶黄小星轻晃；戳一下帽子一弹冒魔法星光！",
+        sampleText: "悄悄施一个今天超顺心的小魔法 ✨",
+        align: "left",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -24 48 46" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          // Brim + curved cone
+          root.appendChild(el("path", { d: "M-16,7 C-16,4 -11,2.5 -9,2 L-4,-11 C-2,-16 6,-17 10,-12 C6,-12 4,-9 6,-3 L9,2 C11,2.5 16,4 16,7 C16,10.5 -16,10.5 -16,7 Z", fill: p.lavender, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("path", { d: "M-8.5,2.2 Q0,4.5 8.5,2.2", fill: "none", stroke: p.softYellow, "stroke-width": "2.6" }));
+          const tipStar = el("g");
+          tipStar.appendChild(el("line", { x1: 9.5, y1: -11.5, x2: 11, y2: -6, stroke: p.stroke, "stroke-width": "1.3" }));
+          tipStar.appendChild(el("circle", { cx: 11.2, cy: -5.2, r: 2.4, fill: p.softYellow, stroke: p.stroke, "stroke-width": "1.3" }));
+          root.appendChild(tipStar);
+          const pop = el("circle", { cx: -12, cy: -10, r: 2.0, fill: p.softYellow, opacity: "0" });
+          svg.appendChild(root); svg.appendChild(pop);
+          return {
+            svg,
+            animate(t, tapAge) {
+              let ty = Math.sin((t * TWO_PI) / 3.0) * 1.6, rot = Math.sin((t * TWO_PI) / 3.8) * 3.5;
+              let sSwing = Math.sin(((t - 0.2) * TWO_PI) / 2.8) * 10;
+              if (tapAge !== null && tapAge < 0.78) {
+                const u = tapAge / 0.78;
+                ty -= Math.sin(u * Math.PI) * 5.0;
+                rot = Math.sin(u * TWO_PI * 2) * 11;
+                sSwing = Math.sin(u * TWO_PI * 3) * 26;
+                pop.setAttribute("opacity", Math.sin(u * Math.PI).toFixed(2));
+                pop.setAttribute("transform", `translate(${(-u * 4).toFixed(1)} ${(-u * 6).toFixed(1)})`);
+              } else pop.setAttribute("opacity", "0");
+              root.setAttribute("transform", `translate(0 ${ty.toFixed(2)}) rotate(${rot.toFixed(2)})`);
+              tipStar.setAttribute("transform", `rotate(${sSwing.toFixed(1)} 9.5 -11.5)`);
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-potion-live",
+        cat: "magic",
+        num: "#28",
+        name: "冒泡爱心药水瓶",
+        desc: "圆肚肚粉彩小药水瓶，瓶内小气泡缓缓上浮；戳一下瓶身轻轻一晃、冒出一颗小爱心！",
+        sampleText: "补充一瓶 100% 快乐魔法药水 🧪",
+        align: "right",
+        build(p) {
+          const cid = `mpo-${uid++}`;
+          const svg = el("svg", { viewBox: "-24 -24 48 46" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          const flaskD = "M-4,-11 V-6.5 C-11,-4.5 -13.5,2 -11.5,7.5 C-9.5,11.5 9.5,11.5 11.5,7.5 C13.5,2 11,-4.5 4,-6.5 V-11 Z";
+          const defs = el("defs");
+          const cp = el("clipPath", { id: cid }); cp.appendChild(el("path", { d: flaskD }));
+          defs.appendChild(cp); svg.appendChild(defs);
+          // Cork
+          root.appendChild(el("rect", { x: -3.2, y: -15.5, width: 6.4, height: 4.8, rx: 1.5, fill: p.caramel, stroke: p.stroke, "stroke-width": "1.6" }));
+          root.appendChild(el("path", { d: flaskD, fill: p.fill }));
+          const liquid = el("g", { "clip-path": `url(#${cid})` });
+          liquid.appendChild(el("path", { d: "M-15,0 Q-7,-2.2 0,0 Q7,2.2 15,0 L15,14 L-15,14 Z", fill: p.blush, opacity: "0.88" }));
+          const b1 = el("circle", { cx: -4, cy: 6, r: 1.6, fill: "#FFFFFF", opacity: "0.85" });
+          const b2 = el("circle", { cx: 3.5, cy: 8, r: 1.3, fill: "#FFFFFF", opacity: "0.85" });
+          liquid.appendChild(b1); liquid.appendChild(b2);
+          root.appendChild(liquid);
+          root.appendChild(el("path", { d: flaskD, fill: "none", stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("rect", { x: -5.5, y: -12, width: 11, height: 2.5, rx: 1.2, fill: p.fill, stroke: p.stroke, "stroke-width": "1.5" }));
+          const heart = el("path", { d: "M0,-18 C0,-19.5 -2.3,-20.3 -2.7,-18.8 C-3,-17.2 0,-15.2 0,-15.2 C0,-15.2 3,-17.2 2.7,-18.8 C2.3,-20.3 0,-19.5 0,-18 Z", fill: p.berry, opacity: "0" });
+          svg.appendChild(root); svg.appendChild(heart);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const p1 = frac(t / 2.2), p2 = frac((t + 1.1) / 2.2);
+              b1.setAttribute("cy", (8 - p1 * 8).toFixed(1));
+              b1.setAttribute("opacity", (Math.sin(p1 * Math.PI) * 0.9).toFixed(2));
+              b2.setAttribute("cy", (9 - p2 * 8).toFixed(1));
+              b2.setAttribute("opacity", (Math.sin(p2 * Math.PI) * 0.9).toFixed(2));
+              let rot = Math.sin((t * TWO_PI) / 3.4) * 4.5, ty = Math.sin((t * TWO_PI) / 2.8) * 1.4;
+              if (tapAge !== null && tapAge < 0.78) {
+                const u = tapAge / 0.78;
+                rot = Math.sin(u * TWO_PI * 3) * 14;
+                ty -= Math.sin(u * Math.PI) * 3.5;
+                heart.setAttribute("opacity", Math.sin(u * Math.PI).toFixed(2));
+                heart.setAttribute("transform", `translate(0 ${(-u * 6).toFixed(1)})`);
+              } else heart.setAttribute("opacity", "0");
+              root.setAttribute("transform", `translate(0 ${ty.toFixed(2)}) rotate(${rot.toFixed(2)})`);
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-gift-live",
+        cat: "magic",
+        num: "#29",
+        name: "蝴蝶结小礼物盒",
+        desc: "圆角软萌小礼盒 + 顶上大蝴蝶结微微抖动；戳一下礼盒开心一蹦并冒出小星光！",
+        sampleText: "拆开一份藏着惊喜的小礼物盒 🎁",
+        align: "left",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -24 48 46" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          root.appendChild(el("rect", { x: -11.5, y: -5.5, width: 23, height: 16.5, rx: 4.0, fill: p.fill, stroke: p.stroke, "stroke-width": "1.85" }));
+          root.appendChild(el("rect", { x: -2.4, y: -5.5, width: 4.8, height: 16.5, fill: p.blush }));
+          root.appendChild(el("rect", { x: -11.5, y: 0.5, width: 23, height: 4.2, fill: p.blush }));
+          root.appendChild(el("rect", { x: -11.5, y: -5.5, width: 23, height: 16.5, rx: 4.0, fill: "none", stroke: p.stroke, "stroke-width": "1.85" }));
+          const bow = el("g");
+          bow.appendChild(el("path", { d: "M0,-6.5 C-3,-13.5 -10.5,-12.5 -9.5,-7.8 C-8.5,-4.5 -2,-5.5 0,-6.5 Z", fill: p.accent, stroke: p.stroke, "stroke-width": "1.7" }));
+          bow.appendChild(el("path", { d: "M0,-6.5 C3,-13.5 10.5,-12.5 9.5,-7.8 C8.5,-4.5 2,-5.5 0,-6.5 Z", fill: p.accent, stroke: p.stroke, "stroke-width": "1.7" }));
+          bow.appendChild(el("circle", { cx: 0, cy: -6.5, r: 2.0, fill: p.berry, stroke: p.stroke, "stroke-width": "1.4" }));
+          root.appendChild(bow);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const pIdle = frac(t / 3.6);
+              let rot = pIdle > 0.78 ? Math.sin(((pIdle - 0.78) / 0.22) * TWO_PI * 2) * 5.5 : 0;
+              let ty = 0, sx = 1, sy = 1;
+              if (tapAge !== null && tapAge < 0.74) {
+                const u = tapAge / 0.74;
+                const d = Math.exp(-u * 4) * Math.sin(u * Math.PI * 3);
+                sx += d * 0.13; sy -= d * 0.11; ty = -Math.sin(u * Math.PI) * 4.8;
+                rot = Math.sin(u * TWO_PI * 2) * 10;
+              }
+              root.setAttribute("transform", `translate(0 ${(11 + ty).toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -11)`);
+            },
+          };
+        },
+      },
+      {
+        id: "mochi-snowman-live",
+        cat: "magic",
+        num: "#30",
+        name: "围巾晃晃小雪人团",
+        desc: "两团叠加的圆润大福小雪人，暖粉围巾尾巴随微风轻摆；戳一下开心 Q 弹切 > <！",
+        sampleText: "冬日暖围巾小雪人来报到 ⛄",
+        align: "right",
+        build(p) {
+          const svg = el("svg", { viewBox: "-24 -24 48 46" });
+          const root = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" });
+          // Snowman double-mochi silhouette
+          root.appendChild(el("path", {
+            d: "M-12.5,8.5 C-14,4.5 -12.5,0 -8.5,-1.5 C-11.5,-4.2 -11,-11 -5,-13 C-1.5,-14 1.5,-14 5,-13 C11,-11 11.5,-4.2 8.5,-1.5 C12.5,0 14,4.5 12.5,8.5 C9.5,11 -9.5,11 -12.5,8.5 Z",
+            fill: p.fill, stroke: p.stroke, "stroke-width": "1.85",
+          }));
+          // Scarf band + fluttering scarf tail
+          const scarfTail = el("path", { d: "M6,-1.2 C10.5,-0.5 13.5,3.5 11.2,6.2 C9.5,7.2 7.2,4.2 5.5,1 Z", fill: p.berry, stroke: p.stroke, "stroke-width": "1.55" });
+          root.appendChild(scarfTail);
+          root.appendChild(el("rect", { x: -8.8, y: -3.2, width: 17.6, height: 3.6, rx: 1.8, fill: p.berry, stroke: p.stroke, "stroke-width": "1.55" }));
+          root.appendChild(el("circle", { cx: -5.8, cy: -5.6, r: 2.3, fill: p.blush, opacity: "0.78" }));
+          root.appendChild(el("circle", { cx: 5.8, cy: -5.6, r: 2.3, fill: p.blush, opacity: "0.78" }));
+          const eyes = makeMochiEyes(p.stroke, 4.1, -7.2, 1.32, 1.45);
+          root.appendChild(eyes.dots); root.appendChild(eyes.winkBoth);
+          svg.appendChild(root);
+          return {
+            svg,
+            animate(t, tapAge) {
+              const br = Math.sin((t * TWO_PI) / 3.3);
+              let sx = 1 + br * 0.025, sy = 1 - br * 0.028, sRot = Math.sin((t * TWO_PI) / 2.2) * 10, ty = 0, mode = "dots";
+              if (tapAge !== null && tapAge < 0.72) {
+                const u = tapAge / 0.72;
+                const d = Math.exp(-u * 4) * Math.sin(u * Math.PI * 3);
+                sx += d * 0.11; sy -= d * 0.10; ty = -Math.sin(u * Math.PI) * 3.8;
+                sRot = Math.sin(u * TWO_PI * 3) * 22;
+                mode = u < 0.85 ? "winkBoth" : "dots";
+              }
+              root.setAttribute("transform", `translate(0 ${(10.5 + ty).toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(0 -10.5)`);
+              scarfTail.setAttribute("transform", `rotate(${sRot.toFixed(1)} 6 -1)`);
+              eyes.dots.setAttribute("opacity", mode === "dots" ? "1" : "0");
+              eyes.winkBoth.setAttribute("opacity", mode === "winkBoth" ? "1" : "0");
+              eyes.dots.setAttribute("transform", `translate(0 -7.2) scale(1 ${blinkScaleY((t + 0.5) / 3.8).toFixed(3)}) translate(0 7.2)`);
+            },
+          };
+        },
+      },
+    ];
+
+    function renderGrid() {
+      instances.length = 0;
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      const p = PALETTES[currentPalette];
+      const list = currentCat === "all" ? CHARM_DEFS : CHARM_DEFS.filter((d) => d.cat === currentCat);
+      document.getElementById("count-note").textContent = `当前展示 ${list.length} 款 · 点击放大团子或下方气泡均可互动`;
+
+      for (const def of list) {
+        const card = document.createElement("section");
+        card.className = "charm-card";
+
+        const head = document.createElement("div");
+        head.className = "card-head";
+        head.innerHTML = `<h2>${def.name}</h2><div class="meta-tags"><span class="num">${def.num}</span></div>`;
+
+        const desc = document.createElement("p");
+        desc.className = "desc";
+        desc.textContent = def.desc;
+
+        const zoomStage = document.createElement("div");
+        zoomStage.className = "zoom-stage";
+        const big = def.build(p);
+        zoomStage.appendChild(big.svg);
+        const tapTag = document.createElement("span");
+        tapTag.className = "tap-tag";
+        tapTag.textContent = "戳我互动 ✦";
+        zoomStage.appendChild(tapTag);
+
+        const miniWrap = document.createElement("div");
+        miniWrap.className = "mini-preview";
+        const bubble = document.createElement("div");
+        bubble.className = "sample-bubble";
+        bubble.style.background = p.bubbleBg;
+        bubble.style.border = `1.6px solid ${p.bubbleBorder}`;
+        bubble.style.color = p.bubbleText;
+        bubble.textContent = def.sampleText;
+
+        const mount = document.createElement("div");
+        mount.className = "mini-charm-mount" + (def.align === "right" ? " right" : "");
+        const small = def.build(p);
+        mount.appendChild(small.svg);
+        bubble.appendChild(mount);
+        miniWrap.appendChild(bubble);
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "mini-btn";
+        copyBtn.textContent = "复制贴纸代码";
+        copyBtn.onclick = async () => {
+          const snippet =
+`<div data-moti-charm="${def.id}" data-palette="${currentPalette}" data-size="56" data-rotate="0"></div>
+<script src="./moti-charms-100.js"><\/script>
+<script src="./moti-bubbles.js"><\/script>`;
+          try {
+            await navigator.clipboard.writeText(snippet);
+            copyBtn.textContent = "已复制 ✓";
+            setTimeout(() => (copyBtn.textContent = "复制贴纸代码"), 1400);
+          } catch {
+            window.prompt("复制下方代码贴到你的页面：", snippet);
+          }
+        };
+
+        const dlBtn = document.createElement("button");
+        dlBtn.className = "mini-btn";
+        dlBtn.textContent = "下载单件 (.html)";
+        dlBtn.onclick = () => {
+          const palJson = JSON.stringify(p);
+          const buildSrc = def.build.toString();
+          const standalone =
+`<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${def.name} · MotiCharms</title>
+<style>html,body{margin:0;height:100%;background:transparent;display:flex;align-items:center;justify-content:center;overflow:hidden}#slot{width:120px;height:120px;cursor:pointer;transform:rotate(0deg)}#slot svg{width:100%;height:100%;overflow:visible;display:block}</style>
+</head><body><div id="slot" title="点击互动"></div><script>
+const SVG_NS="http://www.w3.org/2000/svg",TWO_PI=Math.PI*2;let uid=1;
+function el(t,a={}){const n=document.createElementNS(SVG_NS,t);for(const[k,v]of Object.entries(a))if(v!==undefined&&v!==null)n.setAttribute(k,String(v));return n;}
+function frac(x){const f=x-Math.floor(x);return f<0?f+1:f;}
+function blinkScaleY(ph){const p=frac(ph);if(p<0.87||p>0.96)return 1;if(p<=0.915)return 1-0.88*Math.sin(((p-0.87)/0.045)*Math.PI*0.5);return 0.12+0.88*Math.sin(((p-0.915)/0.045)*Math.PI*0.5);}
+function makeMochiEyes(st,cx=5.8,cy=1.1,r=1.45,sw=1.5){const dots=el("g");dots.appendChild(el("circle",{cx:-cx,cy,r,fill:st}));dots.appendChild(el("circle",{cx,cy,r,fill:st}));const winkLeft=el("g",{opacity:"0"});winkLeft.appendChild(el("path",{d:\`M \${-cx-1.4} \${cy-1.4} L \${-cx+1.3} \${cy} L \${-cx-1.4} \${cy+1.4}\`,fill:"none",stroke:st,"stroke-width":sw,"stroke-linecap":"round","stroke-linejoin":"round"}));winkLeft.appendChild(el("circle",{cx,cy,r,fill:st}));const winkBoth=el("g",{opacity:"0"});winkBoth.appendChild(el("path",{d:\`M \${-cx-1.4} \${cy-1.4} L \${-cx+1.3} \${cy} L \${-cx-1.4} \${cy+1.4}\`,fill:"none",stroke:st,"stroke-width":sw,"stroke-linecap":"round","stroke-linejoin":"round"}));winkBoth.appendChild(el("path",{d:\`M \${cx+1.4} \${cy-1.4} L \${cx-1.3} \${cy} L \${cx+1.4} \${cy+1.4}\`,fill:"none",stroke:st,"stroke-width":sw,"stroke-linecap":"round","stroke-linejoin":"round"}));return{dots,winkLeft,winkBoth};}
+const def={${buildSrc}};
+const inst=def.build(${palJson});
+const slot=document.getElementById("slot");slot.appendChild(inst.svg);
+let tapStart=null;slot.addEventListener("click",()=>tapStart=performance.now());
+const t0=performance.now();let last=0;
+(function loop(now){if(now-last>=33){last=now;const age=tapStart!==null?(now-tapStart)/1000:null;if(age!==null&&age>3.8)tapStart=null;inst.animate((now-t0)/1000,age);}requestAnimationFrame(loop);})(t0);
+<\/script></body></html>`;
+          const blob = new Blob([standalone], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${def.id}.html`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+        actions.appendChild(copyBtn);
+        actions.appendChild(dlBtn);
+
+        card.appendChild(head);
+        card.appendChild(desc);
+        card.appendChild(zoomStage);
+        card.appendChild(miniWrap);
+        card.appendChild(actions);
+        grid.appendChild(card);
+
+        let tapStart = null;
+        const poke = () => {
+          tapStart = performance.now();
+          bubble.style.transform = "scale(1.03, 0.96)";
+          setTimeout(() => (bubble.style.transform = ""), 140);
+        };
+        zoomStage.addEventListener("click", poke);
+        bubble.addEventListener("click", poke);
+
+        instances.push({
+          poke,
+          animate(t, now) {
+            const tapAge = tapStart !== null ? (now - tapStart) / 1000 : null;
+            if (tapAge !== null && tapAge > 1.2) tapStart = null;
+            if (perfMode === "eco" && tapAge === null) return;
+            big.animate(t, tapAge);
+            small.animate(t, tapAge);
+          },
+        });
+      }
+    }
+
+    document.querySelectorAll("[data-palette]").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-palette]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentPalette = btn.dataset.palette;
+        renderGrid();
+      };
+    });
+
+    document.querySelectorAll("[data-cat]").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-cat]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderGrid();
+      };
+    });
+
+    const perfOrder = ["balanced", "vivid", "eco"];
+    const perfLabels = { balanced: "30fps 均衡省电", vivid: "60fps 丝滑全开", eco: "Eco 仅点击动" };
+    const perfShort = { balanced: "30fps", vivid: "60fps", eco: "Eco" };
+    document.getElementById("btn-perf").onclick = () => {
+      perfMode = perfOrder[(perfOrder.indexOf(perfMode) + 1) % perfOrder.length];
+      document.getElementById("btn-perf").textContent = `档位: ${perfShort[perfMode]}`;
+      document.getElementById("fps-badge").textContent = perfLabels[perfMode];
+    };
+    document.getElementById("btn-dark").onclick = () => document.body.classList.toggle("dark");
+    document.getElementById("btn-poke-all").onclick = () => instances.forEach((i) => i.poke());
+
+    renderGrid();
+
+    const startMs = performance.now();
+    let lastDraw = 0;
+    function loop(now) {
+      const minDelta = perfMode === "vivid" ? 16 : 33;
+      if (now - lastDraw >= minDelta) {
+        lastDraw = now;
+        const t = (now - startMs) / 1000;
+        for (const inst of instances) inst.animate(t, now);
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

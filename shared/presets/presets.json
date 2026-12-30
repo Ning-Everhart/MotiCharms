@@ -1,0 +1,242 @@
+[
+  {
+    "version": "1.0",
+    "id": "sakura-wink-cat",
+    "name": "樱花眨眼奶猫",
+    "style": "mochi",
+    "shape": "rounded",
+    "cornerRadius": 20,
+    "palette": "sakura",
+    "fill": { "type": "solid", "color": "#FFF9FB", "colorEnd": "#FFF0F5", "opacity": 1.0, "softShadow": true },
+    "border": { "enabled": true, "width": 1.6, "color": "#F2D5DF", "colorEnd": "#F7DCE6", "style": "solid" },
+    "textColor": "#6E5A63",
+    "charms": {
+      "topLeft": { "id": "mochi-wink-cat-live", "scale": 1.05, "offsetX": 0, "offsetY": 0 },
+      "topRight": { "id": "mech-sakura-branch", "scale": 1.0, "offsetX": 0, "offsetY": 0 },
+      "bottomLeft": null,
+      "bottomRight": null
+    },
+    "motion": { "entrance": "jelly-pop", "bubbleIdle": "none", "charmIdle": "gentle", "tap": "squish-sparkle", "speed": 1.0, "intensity": 1.0 },
+    "performance": { "mode": "balanced", "pauseOffscreen": true, "respectReducedMotion": true, "maxActiveInList": 6 }
+  },
+  {
+    "version": "1.0",
+    "id": "park-ferris-carousel",
+    "name": "游乐园摩天轮",
+    "style": "mochi",
+    "shape": "rounded",
+    "cornerRadius": 22,
+    "palette": "sakura",
+    "fill": { "type": "gradient", "color": "#FFFBF5", "colorEnd": "#FFF4F8", "opacity": 1.0, "softShadow": true },
+    "border": { "enabled": true, "width": 1.6, "color": "#F0CEDB", "colorEnd": "#D7E6F8", "style": "solid" },
+    "textColor": "#63525B",
+    "charms": {
+      "topLeft": { "id": "mech-ferris-wheel", "scale": 1.12, "offsetX": 0, "offsetY": -2 },
+      "topRight": null,
+      "bottomLeft": null,
+      "bottomRight": { "id": "mech-carousel", "scale": 1.06, "offsetX": 0, "offsetY": 2 }
+    },
+    "motion": { "entrance": "float-in", "bubbleIdle": "none", "charmIdle": "gentle", "tap": "squish-sparkle", "speed": 1.0, "intensity": 1.0 },
+    "performance": { "mode": "balanced", "pauseOffscreen": true, "respectReducedMotion": true, "maxActiveInList": 6 }
+  },
+  {
+    "version": "1.0",
+    "id": "starlight-day-night",
+    "name": "星夜日月转盘",
+    "style": "starlight-note",
+    "shape": "ticket",
+    "cornerRadius": 16,
+    "palette": "silver",
+    "fill": { "type": "gradient", "color": "#FAF8FE", "colorEnd": "#F2EEFA", "opacity": 1.0, "softShadow": true },
+    "border": { "enabled": true, "width": 1.5, "color": "#C9BFE0", "colorEnd": "#E0D6F5", "style": "dashed" },
+    "textColor": "#4F4663",
+    "charms": {
+      "topLeft": { "id": "mech-day-night-dial", "scale": 1.06, "offsetX": 0, "offsetY": 0 },
+      "topRight": { "id": "mochi-moon-charm-live", "scale": 1.0, "offsetX": 0, "offsetY": 0 },
+      "bottomLeft": null,
+      "bottomRight": null
+    },
+    "motion": { "entrance": "glow-fade", "bubbleIdle": "dash-march", "charmIdle": "gentle", "tap": "squish-sparkle", "speed": 1.0, "intensity": 1.0 },
+    "performance": { "mode": "balanced", "pauseOffscreen": true, "respectReducedMotion": true, "maxActiveInList": 6 }
+  },
+  {
+    "version": "1.0",
+    "id": "ocean-drift-bottle",
+    "name": "海风漂流瓶",
+    "style": "mochi",
+    "shape": "cloud",
+    "cornerRadius": 22,
+    "palette": "sky",
+    "fill": { "type": "gradient", "color": "#F7FBFF", "colorEnd": "#EEF6FD", "opacity": 1.0, "softShadow": true },
+    "border": { "enabled": true, "width": 1.6, "color": "#C5DFEF", "colorEnd": "#D7E8F8", "style": "solid" },
+    "textColor": "#465C70",
+    "charms": {
+      "topLeft": { "id": "mech-drift-bottle", "scale": 1.08, "offsetX": 0, "offsetY": 0 },
+      "topRight": null,
+      "bottomLeft": null,
+      "bottomRight": { "id": "mech-jellyfish", "scale": 1.05, "offsetX": 0, "offsetY": 2 }
+    },
+    "motion": { "entrance": "float-in", "bubbleIdle": "none", "charmIdle": "gentle", "tap": "squish-sparkle", "speed": 1.0, "intensity": 1.0 },
+    "performance": { "mode": "balanced", "pauseOffscreen": true, "respectReducedMotion": true, "maxActiveInList": 6 }
+  },
+  {
+    "version": "1.0",
+    "id": "cozy-polaroid-vinyl",
+    "name": "复古拍立得唱机",
+    "style": "mochi",
+    "shape": "rounded",
+    "cornerRadius": 18,
+    "palette": "oat",
+    "fill": { "type": "solid", "color": "#FDF9F3", "colorEnd": "#F7EFE4", "opacity": 1.0, "softShadow": true },
+    "border": { "enabled": true, "width": 1.6, "color": "#E5D5C3", "colorEnd": "#E5D5C3", "style": "solid" },
+    "textColor": "#635245",
+    "charms": {
+      "topLeft": { "id": "mech-polaroid", "scale": 1.1, "offsetX": 0, "offsetY": -2 },
+      "topRight": null,
+      "bottomLeft": null,
+      "bottomRight": { "id": "mech-vinyl", "scale": 1.05, "offsetX": 0, "offsetY": 2 }
+    },
+    "motion": { "entrance": "breeze-in", "bubbleIdle": "none", "charmIdle": "gentle", "tap": "squish-sparkle", "speed": 1.0, "intensity": 1.0 },
+    "performance": { "mode": "balanced", "pauseOffscreen": true, "respectReducedMotion": true, "maxActiveInList": 6 }
+  },
+  {
+    "version": "1.0",
+    "id": "bakery-gacha-piping",
+    "name": "甜品扭蛋裱花",
+    "style": "mochi",
+    "shape": "rounded",
+    "cornerRadius": 22,
+    "palette": "sakura",
+    "fill": { "type": "gradient", "color": "#FFFBF6", "colorEnd": "#FFF3F7", "opacity": 1.0, "softShadow": true },
+    "border": { "enabled": true, "width": 1.6, "color": "#F2CEDB", "colorEnd": "#F4DEC2", "style": "solid" },
+    "textColor": "#69525B",
+    "charms": {
+      "topLeft": { "id": "mech-piping-bag", "scale": 1.08, "offsetX": 0, "offsetY": -2 },
+      "topRight": null,
+      "bottomLeft": null,
+      "bottomRight": { "id": "mech-gacha", "scale": 1.06, "offsetX": 0, "offsetY": 2 }
+    },
+    "motion": { "entrance": "jelly-pop", "bubbleIdle": "none", "charmIdle": "gentle", "tap": "squish-sparkle", "speed": 1.0, "intensity": 1.0 },
+    "performance": { "mode": "balanced", "pauseOffscreen": true, "respectReducedMotion": true, "maxActiveInList": 6 }
+  },
+  {
+    "version": "1.0",
+    "id": "forest-bunny-swing",
+    "name": "森系垂耳兔秋千",
+    "style": "mochi",
+    "shape": "rounded",
+    "cornerRadius": 22,
+    "palette": "oat",
+    "fill": { "type": "solid", "color": "#FCFBF7", "colorEnd": "#F4F8F2", "opacity": 1.0, "softShadow": true },
+    "border": { "enabled": true, "width": 1.6, "color": "#D4E3D1", "colorEnd": "#E5D8C8", "style": "solid" },
+    "textColor": "#576154",
+    "charms": {
+      "topLeft": { "id": "mochi-flop-bunny-live", "scale": 1.06, "offsetX": 0, "offsetY": -2 },
+      "topRight": { "id": "mech-dandelion", "scale": 1.02, "offsetX": 0, "offsetY": 0 },
+      "bottomLeft": null,
+      "bottomRight": null
+    },
+    "motion": { "entrance": "float-in", "bubbleIdle": "none", "charmIdle": "gentle", "tap": "squish-sparkle", "speed": 1.0, "intensity": 1.0 },
+    "performance": { "mode": "balanced", "pauseOffscreen": true, "respectReducedMotion": true, "maxActiveInList": 6 }
+  },
+  {
+    "version": "1.0",
+    "id": "magic-firefly-book",
+    "name": "萤火虫魔法手账",
+    "style": "starlight-note",
+    "shape": "ticket",
+    "cornerRadius": 16,
+    "palette": "silver",
+    "fill": { "type": "solid", "color": "#FBF9FE", "colorEnd": "#F3EFFB", "opacity": 1.0, "softShadow": true },
+    "border": { "enabled": true, "width": 1.5, "color": "#CFC6E4", "colorEnd": "#CFC6E4", "style": "dashed" },
+    "textColor": "#524A66",
+    "charms": {
+      "topLeft": { "id": "mech-firefly-jar", "scale": 1.06, "offsetX": 0, "offsetY": 0 },
+      "topRight": null,
+      "bottomLeft": null,
+      "bottomRight": { "id": "mech-spellbook", "scale": 1.04, "offsetX": 0, "offsetY": 2 }
+    },
+    "motion": { "entrance": "glow-fade", "bubbleIdle": "dash-march", "charmIdle": "gentle", "tap": "squish-sparkle", "speed": 1.0, "intensity": 1.0 },
+    "performance": { "mode": "balanced", "pauseOffscreen": true, "respectReducedMotion": true, "maxActiveInList": 6 }
+  },
+  {
+    "version": "1.0",
+    "id": "fox-bell-letter",
+    "name": "小狐狸胖翅膀情书",
+    "style": "mochi",
+    "shape": "rounded",
+    "cornerRadius": 20,
+    "palette": "sakura",
+    "fill": { "type": "solid", "color": "#FFFBF7", "colorEnd": "#FFF5F8", "opacity": 1.0, "softShadow": true },
+    "border": { "enabled": true, "width": 1.6, "color": "#F0D2C4", "colorEnd": "#F2D5DF", "style": "solid" },
+    "textColor": "#6B5650",
+    "charms": {
+      "topLeft": { "id": "mochi-fox-tail-live", "scale": 1.08, "offsetX": 0, "offsetY": 0 },
+      "topRight": { "id": "mech-single-bell", "scale": 0.96, "offsetX": 0, "offsetY": 0 },
+      "bottomLeft": null,
+      "bottomRight": { "id": "mochi-letter-live", "scale": 1.02, "offsetX": 0, "offsetY": 2 }
+    },
+    "motion": { "entrance": "jelly-pop", "bubbleIdle": "none", "charmIdle": "gentle", "tap": "squish-sparkle", "speed": 1.0, "intensity": 1.0 },
+    "performance": { "mode": "balanced", "pauseOffscreen": true, "respectReducedMotion": true, "maxActiveInList": 6 }
+  },
+  {
+    "version": "1.0",
+    "id": "park-claw-train",
+    "name": "抓星星小火车",
+    "style": "mochi",
+    "shape": "rounded",
+    "cornerRadius": 20,
+    "palette": "sky",
+    "fill": { "type": "solid", "color": "#F8FBFF", "colorEnd": "#F8FBFF", "opacity": 1.0, "softShadow": true },
+    "border": { "enabled": true, "width": 1.6, "color": "#C9DFF2", "colorEnd": "#C9DFF2", "style": "solid" },
+    "textColor": "#4B5F73",
+    "charms": {
+      "topLeft": { "id": "mech-claw", "scale": 1.08, "offsetX": 0, "offsetY": -2 },
+      "topRight": null,
+      "bottomLeft": null,
+      "bottomRight": { "id": "mech-mini-train", "scale": 1.08, "offsetX": 0, "offsetY": 2 }
+    },
+    "motion": { "entrance": "breeze-in", "bubbleIdle": "none", "charmIdle": "gentle", "tap": "squish-sparkle", "speed": 1.0, "intensity": 1.0 },
+    "performance": { "mode": "balanced", "pauseOffscreen": true, "respectReducedMotion": true, "maxActiveInList": 6 }
+  },
+  {
+    "version": "1.0",
+    "id": "morning-toaster-latte",
+    "name": "早安吐司小拿铁",
+    "style": "mochi",
+    "shape": "rounded",
+    "cornerRadius": 20,
+    "palette": "oat",
+    "fill": { "type": "solid", "color": "#FDFBF6", "colorEnd": "#FAF4E8", "opacity": 1.0, "softShadow": true },
+    "border": { "enabled": true, "width": 1.6, "color": "#E6D7C5", "colorEnd": "#E6D7C5", "style": "solid" },
+    "textColor": "#635347",
+    "charms": {
+      "topLeft": { "id": "mech-toaster", "scale": 1.08, "offsetX": 0, "offsetY": -2 },
+      "topRight": null,
+      "bottomLeft": null,
+      "bottomRight": { "id": "mech-latte-art", "scale": 1.0, "offsetX": 0, "offsetY": 2 }
+    },
+    "motion": { "entrance": "jelly-pop", "bubbleIdle": "none", "charmIdle": "gentle", "tap": "squish-sparkle", "speed": 1.0, "intensity": 1.0 },
+    "performance": { "mode": "balanced", "pauseOffscreen": true, "respectReducedMotion": true, "maxActiveInList": 6 }
+  },
+  {
+    "version": "1.0",
+    "id": "craft-quill-wax",
+    "name": "羽毛笔火漆手账",
+    "style": "starlight-note",
+    "shape": "ticket",
+    "cornerRadius": 16,
+    "palette": "sakura",
+    "fill": { "type": "solid", "color": "#FFFDF9", "colorEnd": "#FFF6F8", "opacity": 1.0, "softShadow": true },
+    "border": { "enabled": true, "width": 1.5, "color": "#EBCED8", "colorEnd": "#EBCED8", "style": "dashed" },
+    "textColor": "#66525A",
+    "charms": {
+      "topLeft": { "id": "mech-quill-pen", "scale": 1.08, "offsetX": 0, "offsetY": 0 },
+      "topRight": null,
+      "bottomLeft": null,
+      "bottomRight": { "id": "mech-wax-seal", "scale": 1.04, "offsetX": 0, "offsetY": 2 }
+    },
+    "motion": { "entrance": "glow-fade", "bubbleIdle": "dash-march", "charmIdle": "gentle", "tap": "squish-sparkle", "speed": 1.0, "intensity": 1.0 },
+    "performance": { "mode": "balanced", "pauseOffscreen": true, "respectReducedMotion": true, "maxActiveInList": 6 }
+  }
+]
